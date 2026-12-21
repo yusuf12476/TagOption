@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Log in - TagOption</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#3B82F6">
+<style>
+:root{--bg:#0b1220;--bg2:#111a2e;--card:#16213a;--line:#223052;--text:#e8eefc;--mute:#93a1c4;--blue:#3B82F6;--blue2:#2563eb;--red:#ef4444;--green:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;display:grid;place-items:center;padding:20px}
+a{color:var(--blue)}
+.box{width:100%;max-width:420px}
+.logo{display:block;text-align:center;font-weight:800;font-size:1.4rem;color:#fff;text-decoration:none;margin-bottom:20px}
+.logo span{color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+h1{font-size:1.5rem;margin-bottom:4px}
+.sub{color:var(--mute);font-size:.95rem;margin-bottom:20px}
+label{display:block;font-size:.85rem;color:var(--mute);margin:14px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=password]{width:100%;padding:12px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:1rem}
+input:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pw{position:relative}.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mute);cursor:pointer;font-size:.85rem;padding:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--mute);margin-top:12px}
+.chk input{margin-top:3px;accent-color:var(--blue)}
+.btn{width:100%;margin-top:20px;padding:13px;border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;font-size:1rem;cursor:pointer}
+.btn:hover{background:var(--blue2)}.btn:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:14px;font-size:.9rem;padding:10px 12px;border-radius:8px;display:none}
+.msg.err{display:block;background:rgba(239,68,68,.12);color:#fca5a5}
+.msg.ok{display:block;background:rgba(34,197,94,.12);color:#86efac}
+.alt{text-align:center;margin-top:18px;color:var(--mute);font-size:.92rem}
+.risk{margin-top:16px;color:var(--mute);font-size:.78rem;text-align:center}
+</style></head><body><div class="box">
+<a class="logo" href="/">Tag<span>Option</span></a><div class="card"><h1>Welcome back</h1><p class="sub">Log in to your account.</p>
+<form id="f" novalidate>
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+<label for="pw">Password</label><div class="pw"><input id="pw" type="password" autocomplete="current-password" required><button type="button" onclick="toggle('pw',this)">Show</button></div>
+<button class="btn" id="go" type="submit">Log in</button>
+<div class="msg" id="msg" role="alert"></div>
+</form>
+<p class="alt">New here? <a href="/register.html">Create a free account</a></p></div>
+<p class="risk">Binary options carry a high risk of losing your entire stake. Only trade with money you can afford to lose.</p>
+</div><script>
+function toggle(id,b){var i=document.getElementById(id);var s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'Hide':'Show'}
+function show(t,m){var e=document.getElementById('msg');e.className='msg '+t;e.textContent=m}
+
+document.getElementById('f').addEventListener('submit',async function(e){
+  e.preventDefault();
+  var email=document.getElementById('email').value.trim(),pw=document.getElementById('pw').value;
+  if(!/^\S+@\S+\.\S+$/.test(email))return show('err','Enter a valid email address.');
+  if(!pw)return show('err','Enter your password.');
+  var b=document.getElementById('go');b.disabled=true;
+  try{
+    // TODO: connect your backend, e.g. Supabase: await sb.auth.signInWithPassword({email,password:pw})
+    throw new Error('Backend not connected yet. Add your auth call in login.html.');
+  }catch(err){show('err',err.message)}finally{b.disabled=false}
+});</script></body></html>
