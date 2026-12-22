@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TagOption - Binary Trading Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trade binary options on synthetic indices">
+<meta name="theme-color" content="#3B82F6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TagOption">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bg:#0f1523;--panel:#151c2e;--line:#243049;--text:#f1f5ff;--mute:#8b9ac0;--blue:#3B82F6;--blue2:#2563eb;--inp:#121a2b;--green:#22c55e;--red:#ef4444;--chart:#0f1728}
+body.light{--bg:#f4f6fb;--panel:#ffffff;--line:#dfe5f0;--text:#0f1523;--mute:#5b6785;--blue:#2563eb;--blue2:#1d4ed8;--inp:#f1f4fa;--chart:#f7f9fd;color-scheme:light}
+[data-theme=light]{--bg:#f5f7fb;--panel:#fff;--line:#dbe2f0;--text:#0f172a;--mute:#5b6b8c;--inp:#fff}
+body.home{--bg:#0b1220;--bg2:#111a2e;--card:#16213a;--line:#223052;--text:#e8eefc;--mute:#93a1c4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.view[hidden]{display:none}
+body.home .dochead,body.home .docfoot{display:none}
+body:not(.home) .homeonly{display:none}
+
+/* ===== Home ===== */
+#v-home .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+#v-home nav{position:sticky;top:0;z-index:20;background:rgba(11,18,32,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#v-home nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:1.25rem}.logo span{color:var(--blue)}
+#v-home .logo{color:#fff}
+.links{display:flex;gap:24px;color:var(--mute);font-size:.95rem}.links a:hover{color:#fff}
+.auth{display:flex;gap:10px;align-items:center}
+#v-home .btn{display:inline-block;padding:10px 20px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid var(--line);color:var(--text);cursor:pointer;background:transparent}
+#v-home .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+#v-home .btn.primary:hover{background:var(--blue2)}
+#v-home .btn.lg{padding:14px 28px;font-size:1rem}
+.hero{padding:72px 0 48px;text-align:center}
+.badge{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--mute);font-size:.85rem;margin-bottom:22px}
+#v-home h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:18px}
+.hero p.sub{max-width:560px;margin:0 auto 28px;color:var(--mute);font-size:1.1rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px;color:var(--mute);font-size:.9rem}
+.pills span{padding:6px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:99px}
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);margin:24px 0}
+.track{display:flex;gap:36px;width:max-content;padding:12px 0;animation:scroll 40s linear infinite}
+.tick{display:flex;align-items:center;gap:8px;font-size:.9rem;white-space:nowrap}
+.tick i{width:24px;height:24px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-style:normal;font-size:.7rem;font-weight:700}
+.up{color:var(--green)}.dn{color:var(--red)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:36px auto 0;max-width:760px;text-align:left}
+.chart .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.live{font-size:.7rem;font-weight:700;color:var(--green);border:1px solid var(--green);border-radius:6px;padding:2px 8px;margin-left:8px}
+.price{font-size:1.8rem;font-weight:700;margin-top:6px}
+svg.line{width:100%;height:180px;margin-top:12px}
+.chart .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:var(--mute);font-size:.9rem}
+#v-home section{padding:72px 0}
+.eyebrow{color:var(--blue);font-weight:600;font-size:.9rem;text-align:center}
+#v-home h2{font-size:clamp(1.6rem,4vw,2.5rem);text-align:center;margin:6px 0 40px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+#v-home .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card .ic{width:44px;height:44px;border-radius:12px;background:rgba(59,130,246,.15);display:grid;place-items:center;font-size:1.3rem;margin-bottom:14px}
+#v-home .card h3{margin-bottom:6px;font-size:1.1rem}
+#v-home .card p{color:var(--mute);font-size:.95rem}
+.step .num{width:40px;height:40px;border-radius:50%;background:var(--blue);display:grid;place-items:center;font-weight:700;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:40px;text-align:center}
+.stats b{display:block;font-size:2rem;color:var(--blue)}.stats span{color:var(--mute);font-size:.9rem}
+.quote p{margin-bottom:16px}
+.who{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:.9rem}
+.av{width:36px;height:36px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:700;font-size:.8rem}
+.final{text-align:center;background:linear-gradient(135deg,var(--blue2),#1e3a8a);border-radius:20px;padding:56px 20px}
+.final p{margin:10px 0 24px;color:#dbe7ff}
+.app{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.app small{color:var(--blue);font-weight:600}.app .meta{color:var(--mute);font-size:.9rem;margin-top:8px}
+.risk{max-width:1100px;margin:0 auto;padding:0 20px 20px;color:var(--mute);font-size:.8rem}
+#v-home footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:.9rem}
+#v-home footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer .f{display:flex;gap:18px}
+@media(max-width:720px){.links{display:none}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+
+/* ===== Inner pages ===== */
+.dochead{border-bottom:1px solid var(--line);background:var(--panel)}
+.dochead .w{max-width:820px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.dochead a:not(.logo),.doc a,.docfoot a{color:var(--blue);font-weight:600}
+.dochead .logo{color:var(--text)}
+.doc{max-width:820px;margin:0 auto;padding:40px 20px 60px;line-height:1.7}
+.doc h1{font-size:2rem;margin-bottom:6px}.upd{color:var(--mute);font-size:.9rem;margin-bottom:28px}
+.doc h2{font-size:1.2rem;margin:28px 0 8px}.doc p,.doc li{color:var(--mute)}.doc ul{padding-left:22px}
+.doc .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:20px}
+.doc label{display:block;font-weight:600;font-size:.95rem;margin:16px 0 8px}
+.doc input,.doc textarea{width:100%;padding:14px;background:var(--inp);border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit}
+.doc textarea{min-height:120px;resize:vertical}
+.doc .btn{display:inline-block;margin-top:18px;padding:13px 24px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer;font-size:1rem}
+.doc .btn:hover{background:var(--blue2)}
+.note{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(59,130,246,.12);color:var(--text);font-size:.92rem;display:none}
+.note.show{display:block}
+mark{background:rgba(250,204,21,.2);color:inherit;padding:0 4px;border-radius:4px}
+.docfoot{text-align:center;color:var(--mute);font-size:.85rem;padding:24px}
+
+/* ===== Login / Register ===== */
+body.auth .dochead,body.auth .docfoot{display:none}
+.authpage{min-height:100vh;display:grid;grid-template-columns:1fr 1fr}
+.authpage a{color:var(--blue);font-weight:600}
+.authpage .left{background:linear-gradient(135deg,#3b82f6,#4338ca);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:60px 12%}
+.authpage .brand{display:flex;align-items:center;gap:14px;font-size:2rem;font-weight:800;margin-bottom:64px;color:#fff}
+.authpage .brand .ic{width:60px;height:60px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.authpage .left h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.2;margin-bottom:20px}
+.authpage .left p{color:rgba(255,255,255,.75);font-size:1.15rem;line-height:1.7;max-width:520px}
+.astats{display:flex;gap:32px;margin-top:56px}
+.astats b{display:block;font-size:1.7rem}.astats span{color:rgba(255,255,255,.7);font-size:.95rem}
+.authpage .right{position:relative;display:flex;align-items:center;justify-content:center;padding:40px 6%}
+.authpage .theme{position:absolute;top:36px;right:36px;background:none;border:0;color:var(--mute);cursor:pointer;padding:6px}
+.authpage .form{width:100%;max-width:576px}
+.authpage h1{font-size:2.1rem;margin-bottom:8px}
+.authpage .sub{color:var(--mute);font-size:1.1rem;margin-bottom:36px}
+.authpage label.l{display:block;font-weight:600;font-size:.95rem;margin:22px 0 10px}
+.authpage .f{position:relative}
+.authpage .f svg.i{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.authpage .f input{width:100%;height:68px;padding:0 54px 0 56px;background:var(--inp);border:1px solid var(--line);border-radius:14px;color:var(--text);font-size:1.1rem}
+.authpage .f input::placeholder{color:var(--mute)}
+.authpage .f input:focus{outline:2px solid var(--blue);border-color:var(--blue)}
+.authpage .eye{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mute);cursor:pointer;padding:6px}
+.authpage .row{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:1.05rem}
+.authpage .row label{display:flex;align-items:center;gap:12px;cursor:pointer}
+.authpage .row input{width:22px;height:22px;accent-color:var(--blue)}
+.authpage .btn{width:100%;height:66px;margin-top:28px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 30px rgba(59,130,246,.35)}
+.authpage .btn:hover{background:var(--blue2)}.authpage .btn:disabled{opacity:.6;cursor:wait}
+.authpage .alt{text-align:center;margin-top:30px;color:var(--mute);font-size:1.05rem}
+.authpage .msg{display:none;margin-top:18px;padding:12px 14px;border-radius:10px;font-size:.95rem;background:rgba(239,68,68,.12);color:#f87171}
+.authpage .msg.show{display:block}
+.authpage .arisk{margin-top:22px;color:var(--mute);font-size:.8rem;text-align:center}
+.authpage .chk{display:flex;gap:12px;align-items:flex-start;color:var(--mute);font-size:.92rem;margin-top:14px}
+.authpage .chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--blue);flex:none}
+@media(max-width:860px){.authpage{grid-template-columns:1fr}.authpage .left{display:none}.authpage .right{padding:72px 20px 40px}.authpage .f input,.authpage .btn{height:58px}.authpage h1{font-size:1.7rem}}
+
+/* ===== Demo screen ===== */
+.authpage .msg.ok,.doc .note.ok{background:rgba(34,197,94,.12);color:#4ade80}
+#v-demo{min-height:100vh;padding-bottom:30px}
+.dtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.dtop .logo{color:var(--text)}.dbadge{font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:6px;background:rgba(250,204,21,.2);color:#facc15}
+.dr{margin-left:auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.9rem;color:var(--mute)}
+.dr b{color:var(--text);font-size:1.1rem}.dr a,.dr button{color:var(--blue);font-weight:600;background:none;border:0;cursor:pointer;font:inherit;font-weight:600}
+.dgrid{display:grid;grid-template-columns:1fr 320px;gap:16px;max-width:1100px;margin:16px auto;padding:0 16px}
+.dchart,.dpanel,.dhist{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.dhist{max-width:1068px;margin:0 auto 12px}
+.dchart .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#v-demo select,#v-demo input[type=number]{background:var(--inp);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;width:100%}
+.dchart select{width:auto}
+#d-price{font-size:1.8rem;font-weight:700}
+#d-svg{width:100%;height:280px;margin-top:10px}
+.dpanel label{display:block;font-weight:600;font-size:.9rem;margin:14px 0 6px}
+.durs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.durs button{padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--text);cursor:pointer;font:inherit}
+.durs button.on{border-color:var(--blue);background:rgba(59,130,246,.18)}
+.dpanel .pay{color:var(--mute);font-size:.9rem;margin-top:12px}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tb button{height:54px;border:0;border-radius:12px;color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
+.tb .hi{background:var(--green)}.tb .lo{background:var(--red)}
+.dhist h3{margin-bottom:8px}.tr{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:.9rem}
+.tr.h{color:var(--mute);border:0}.w{color:var(--green)}.l{color:var(--red)}
+.drisk{max-width:1068px;margin:0 auto;padding:0 16px;color:var(--mute);font-size:.8rem}
+.presets{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.presets button,.dtabs button{padding:8px 4px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--text);cursor:pointer;font:inherit;font-size:.85rem}
+.presets button.on,.dtabs button.on{border-color:var(--blue);background:rgba(59,130,246,.18)}
+.dtabs{display:flex;gap:8px;margin-bottom:10px}
+.dtabs button{padding:6px 14px}
+.notes{background:var(--panel);border-bottom:1px solid var(--line);padding:8px 20px;max-height:220px;overflow:auto;font-size:.9rem}
+.notes div{padding:8px 0;border-top:1px solid var(--line)}
+.notes div:first-child{border-top:0}
+.dbell{position:relative;background:none;border:0;color:var(--text);cursor:pointer;font-size:1.1rem;padding:2px 6px}
+.dbadge2{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;border-radius:99px;font-size:.65rem;font-weight:700;padding:1px 6px;display:none}
+.chat-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:12px;display:flex;flex-direction:column}
+.chat-head{padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600}
+.cmsgs{height:340px;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.cmsg{max-width:75%;padding:8px 12px;border-radius:12px;font-size:.9rem;white-space:pre-wrap}
+.cmsg small{display:block;color:var(--mute);font-size:.7rem;margin-top:4px}
+.cmsg.me{align-self:flex-end;background:var(--blue);color:#fff}
+.cmsg.me small{color:#dbe7ff}
+.cmsg.them{align-self:flex-start;background:var(--inp);border:1px solid var(--line)}
+.chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chat-form textarea{flex:1;background:var(--inp);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;resize:vertical;min-height:44px}
+.chat-form button{padding:0 18px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.chat-form button:disabled{opacity:.6;cursor:wait}
+.chrow{cursor:pointer}
+.adm-tbl button{margin:2px 2px 2px 0}
+.chrow:hover td{background:var(--inp)}
+@media(max-width:820px){.dgrid{grid-template-columns:1fr}.tr{font-size:.8rem}}
+/* ===== Admin ===== */
+.adm{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+.adm-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+.adm-top .logo{color:var(--text)}
+.adm-r{margin-left:auto;display:flex;gap:10px}
+.adm-r button,.adm-tbl button{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--text);cursor:pointer;font:inherit}
+.adm-tbl button{padding:6px 10px;font-size:.8rem}
+.adm-r button:disabled,.adm-tbl button:disabled{opacity:.5;cursor:wait}
+.adm h2{font-size:1.2rem;margin:28px 0 12px}
+.adm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.adm-stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.adm-stat b{display:block;font-size:1.6rem;color:var(--blue)}
+.adm-stat span{color:var(--mute);font-size:.85rem}
+.adm-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.adm-tbl{width:100%;border-collapse:collapse;background:var(--panel);font-size:.9rem}
+.adm-tbl th,.adm-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.adm-tbl th{color:var(--mute);font-weight:600;background:var(--inp)}
+.adm-tbl tr:last-child td{border-bottom:0}
+.adm-msg{white-space:pre-wrap;max-width:420px}
+.adm-sub{color:var(--mute)}
+.pill{font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.pill.open{background:rgba(250,204,21,.2);color:#facc15}
+.pill.resolved{background:rgba(34,197,94,.15);color:#4ade80}
+.adm-empty{color:var(--mute);padding:20px 0}
+.adm-fab{position:fixed;right:20px;bottom:20px;z-index:60;width:54px;height:54px;border-radius:50%;background:var(--blue);color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(59,130,246,.45)}
+.adm-fab.show{display:flex}
+.adm-fab:hover{background:var(--blue2)}
+.pill.won{background:rgba(34,197,94,.15);color:#4ade80}
+.pill.lost{background:rgba(239,68,68,.15);color:#f87171}
+.pill.draw{background:rgba(148,163,184,.2);color:var(--mute)}
+.adm-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 12px}
+.adm-filters select,.adm-filters input{background:var(--inp);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit}
+.adm-filters button{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--text);cursor:pointer;font:inherit}
+.adm-chk{color:var(--mute);font-size:.9rem;display:flex;gap:6px;align-items:center}
+
+/* ===== Trading screen: three-column layout ===== */
+#v-demo{display:flex;flex-direction:column;height:100vh;min-height:100vh;padding:0}
+#v-demo[hidden]{display:none}
+.tt-top{flex:0 0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px 18px}
+.tt-nav{display:flex;gap:16px}
+.tt-nav a{color:var(--mute);font-weight:600;text-decoration:none}
+.tt-nav a:hover{color:var(--text)}
+.tt-right-top{margin-left:auto}
+.tt-dep{color:var(--mute);font-weight:600;cursor:default}
+.tt-body{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:280px 1fr 320px}
+.tt-left{border-right:1px solid var(--line);padding:12px;overflow:auto;background:var(--panel);min-height:0}
+.tt-empty{color:var(--mute);font-size:.9rem}
+.tt-chart{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--chart)}
+.tt-price{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}
+.tt-price select{width:auto;min-width:220px}
+.tt-chartbox{flex:1 1 auto;min-height:280px;padding:12px 16px}
+.tt-chartbox svg{width:100%;height:100%;display:block}
+.tt-right{border-radius:0;border:0;border-left:1px solid var(--line);padding:18px;overflow:auto;background:var(--panel);min-height:0}
+.tt-stake{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center}
+.tt-stake input{text-align:center;font-size:1.1rem;font-weight:700}
+.tt-step{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--text);font-size:1.3rem;cursor:pointer}
+.tt-step:hover{border-color:var(--blue)}
+.tt-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+.tt-tools button,.tt-modes button,.tt-theme{padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--inp);color:var(--text);cursor:pointer;font:inherit;font-size:.85rem}
+.tt-tools button.on,.tt-modes button.on{border-color:var(--blue);background:rgba(59,130,246,.18)}
+.tt-tools .sep{width:8px}
+.tt-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.tt-modes button{padding:8px}
+.tt-theme{padding:4px 10px;font-size:1rem}
+.tt-acct{display:flex;gap:4px}
+.tt-acct button{padding:5px 12px;border-radius:9px;border:1px solid var(--line);background:var(--inp);color:var(--text);cursor:pointer;font:inherit;font-size:.85rem}
+.tt-acct button.on{border-color:var(--blue);background:rgba(59,130,246,.18)}
+.dbadge.live{background:rgba(34,197,94,.2);color:#4ade80}
+.tt-contracts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.tt-contracts button{padding:8px 6px;border-radius:9px;border:1px solid var(--line);background:var(--inp);color:var(--text);cursor:pointer;font:inherit;font-size:.85rem}
+.tt-contracts button.on{border-color:var(--blue);background:rgba(59,130,246,.18)}
+.tt-digits{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.tt-digits span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);font-weight:700;font-size:.9rem}
+.tt-digits span:last-child{border-color:var(--blue)}
+
+.tt-dep{color:var(--blue);font-weight:600}
+.tt-dep:hover{text-decoration:underline}
+.dp-opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;margin:0 0 10px;border-radius:12px;border:1px solid var(--line);background:var(--inp);color:var(--text);cursor:pointer;font:inherit}
+.dp-opt:hover{border-color:var(--blue)}
+.dp-opt b{display:block;font-size:1rem}
+.dp-opt small{display:block;color:var(--mute);font-size:.85rem;margin-top:2px}
+.dp-ic{width:44px;height:44px;border-radius:10px;background:rgba(59,130,246,.15);display:grid;place-items:center;font-size:1.2rem;flex:0 0 44px}
+.dp-go{margin-left:auto;color:var(--mute);font-size:1.4rem}
+@media(max-width:1000px){
+  .tt-body{grid-template-columns:1fr 300px}
+  .tt-left{display:none}
+}
+@media(max-width:760px){
+  #v-demo{height:auto;min-height:100vh}
+  .tt-body{grid-template-columns:1fr}
+  .tt-right{border-left:0;border-top:1px solid var(--line)}
+  .tt-chartbox{min-height:240px}
+}
+</style>
+</head>
+<body class="home">
+
+<div class="dochead"><div class="w"><a class="logo" href="#home">Tag<span>Option</span></a><a href="#login">Log in</a></div></div>
+
+<!-- HOME -->
+<div class="view" id="v-home">
+<nav><div class="wrap">
+  <a class="logo" href="#home">Tag<span>Option</span></a>
+  <div class="links"><a href="#home" data-scroll="features">Features</a><a href="#home" data-scroll="steps">How It Works</a><a href="#home" data-scroll="reviews">Reviews</a></div>
+  <div class="auth" id="navauth"><a class="btn" href="#login">Log in</a><a class="btn primary" href="#register">Get Started</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="badge">Over 1 million traders and counting</div>
+  <h1>Trading Made Easy, Trade Smart</h1>
+  <p class="sub">Trade 100+ assets worldwide with lightning execution and up to 85% returns. Start with as little as $10.</p>
+  <div class="cta"><a class="btn primary lg" href="#register">Get Started — It's Free</a><a class="btn lg" href="#demo">Try Demo</a></div>
+  <div class="pills"><span>&lt;1s execution</span><span>Up to 85% payout</span><span>Bank-level security</span><span>Zero fees</span></div>
+</div>
+<div class="ticker"><div class="track" id="track"></div></div>
+<div class="wrap">
+  <div class="chart">
+    <div class="top"><div><strong>BTC/USD</strong><span class="live">LIVE</span><div style="color:var(--mute);font-size:.9rem">Bitcoin / US Dollar</div></div><div style="text-align:right"><div class="price" id="price">$43,256.78</div><div class="up" id="chg">+0.00%</div></div></div>
+    <svg class="line" viewBox="0 0 600 180" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3B82F6" stop-opacity=".35"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></linearGradient></defs><path id="area" fill="url(#g)"/><path id="ln" fill="none" stroke="#3B82F6" stroke-width="2.5"/></svg>
+    <div class="foot"><span>Live Trades</span><a class="btn primary" href="#register">Start Trading</a></div>
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <div class="eyebrow">Platform</div><h2>Built for serious traders</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">⚡</div><h3>Blazing Fast</h3><p>Trades execute in under 1 second. Zero lag, zero requotes.</p></div>
+    <div class="card"><div class="ic">🔒</div><h3>Fully Secured</h3><p>256-bit SSL encryption and segregated client accounts.</p></div>
+    <div class="card"><div class="ic">🌍</div><h3>100+ Markets</h3><p>Forex, crypto, stocks, indices, commodities — all in one place.</p></div>
+    <div class="card"><div class="ic">💸</div><h3>No Hidden Fees</h3><p>Zero fees on deposits and withdrawals. What you see is what you get.</p></div>
+    <div class="card"><div class="ic">📱</div><h3>Trade Anywhere</h3><p>Responsive web app works perfectly on any device, any screen.</p></div>
+    <div class="card"><div class="ic">💬</div><h3>24/7 Support</h3><p>Real human support around the clock via live chat and email.</p></div>
+  </div>
+</div></section>
+
+<section id="steps" style="background:var(--bg2)"><div class="wrap">
+  <div class="eyebrow">Get started</div><h2>Three steps to your first trade</h2>
+  <div class="grid">
+    <div class="card step"><div class="num">1</div><h3>Sign Up</h3><p>Create your free account in 30 seconds. No documents needed to start.</p></div>
+    <div class="card step"><div class="num">2</div><h3>Deposit</h3><p>Fund with M-Pesa, crypto, or cards. Start from just $10.</p></div>
+    <div class="card step"><div class="num">3</div><h3>Trade &amp; Earn</h3><p>Choose an asset, predict the direction, and earn up to 85% profit.</p></div>
+  </div>
+  <!-- EDIT: replace with your real, verifiable figures -->
+  <div class="stats">
+    <div><b>1M+</b><span>Active traders</span></div><div><b>$2B+</b><span>Total traded</span></div>
+    <div><b>150+</b><span>Countries</span></div><div><b>4.9/5</b><span>User rating</span></div>
+  </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="eyebrow">Wall of love</div><h2>What traders say</h2>
+  <!-- EDIT: use only real testimonials from real customers, with permission -->
+  <div class="grid">
+    <div class="card quote"><p>"Switched from three other platforms. TagOption is the fastest and most reliable by far."</p><div class="who"><div class="av">AM</div>Alex M. · USA</div></div>
+    <div class="card quote"><p>"From crypto to forex, everything in one place. The interface is buttery smooth."</p><div class="who"><div class="av">SK</div>Sarah K. · UK</div></div>
+    <div class="card quote"><p>"10 years of trading experience and this is the best platform I've ever used."</p><div class="who"><div class="av">JW</div>James W. · Germany</div></div>
+    <div class="card quote"><p>"Started with demo and now trade real money. Withdrawals are super fast!"</p><div class="who"><div class="av">MG</div>Maria G. · Brazil</div></div>
+    <div class="card quote"><p>"Sub-second execution. Perfect for my scalping strategy. Highly recommended."</p><div class="who"><div class="av">DH</div>David H. · Japan</div></div>
+    <div class="card quote"><p>"I trade part-time and the mobile experience is flawless. Love the simplicity."</p><div class="who"><div class="av">LT</div>Lisa T. · France</div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="final">
+  <h2 style="margin:0">Ready to start earning?</h2>
+  <p>Join a million traders worldwide. Create your free account in under 60 seconds.</p>
+  <div class="cta"><a class="btn lg" style="background:#fff;color:#1e3a8a;border-color:#fff" href="#register">Create Free Account</a><a class="btn lg" href="#demo">Try Demo</a></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="app">
+  <div><small>Android App Available</small><h3 style="font-size:1.5rem;margin:4px 0">Trade on the go</h3><p style="color:var(--mute)">Download the TagOption app. Get a better trading experience on your mobile device.</p><div class="meta">Secure · Lightweight · Push Alerts</div></div>
+  <a class="btn primary lg" href="#download">Download App</a>
+</div></div></section>
+
+<div class="risk">Risk warning: binary options carry a high risk of losing your entire stake. Only trade with money you can afford to lose. Add your licence/regulator details here.</div>
+<footer><div class="wrap">
+  <div><a class="logo" href="#home">Tag<span>Option</span></a> &nbsp; © 2026 TagOption</div>
+  <div class="f"><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#support">Support</a></div>
+</div></footer>
+</div>
+
+<!-- TERMS -->
+<main class="view doc" id="v-terms" hidden data-title="Terms of Service"><h1>Terms of Service</h1><p class="upd">Last updated: December 21, 2026</p>
+<p><mark>Template only. Have a qualified Kenyan lawyer review and complete this before launch. Replace every highlighted item.</mark></p>
+<h2>1. Who we are</h2><p>TagOption is operated by <mark>[legal company name, registration number, address]</mark>. Our regulator/licence: <mark>[regulator and licence number]</mark>.</p>
+<h2>2. Eligibility</h2><p>You must be at least 18 and legally allowed to use this service where you live. You are responsible for checking the laws that apply to you.</p>
+<h2>3. Risk warning</h2><p>Binary options are high-risk products. You can lose your entire stake on any trade, and most retail clients lose money. Past results do not guarantee future results. Only trade with money you can afford to lose.</p>
+<h2>4. Your account</h2><ul><li>Give accurate information and keep your password secure.</li><li>You are responsible for activity on your account.</li><li>One account per person.</li></ul>
+<h2>5. Deposits and withdrawals</h2><p>Accepted methods, any fees, minimums and processing times: <mark>[describe]</mark>. Withdrawal requests may need identity verification.</p>
+<h2>6. How trades are priced and settled</h2><p><mark>[Explain clearly where prices come from, how payouts are calculated, and whether the platform is the counterparty to your trades.]</mark></p>
+<h2>7. Prohibited use</h2><p>No fraud, money laundering, abuse of the service, or use by people who are not permitted to trade.</p>
+<h2>8. Liability</h2><p><mark>[Limits of liability as advised by your lawyer.]</mark></p>
+<h2>9. Contact</h2><p>Questions: <a href="#support">Support</a>.</p></main>
+
+<!-- PRIVACY -->
+<main class="view doc" id="v-privacy" hidden data-title="Privacy Policy"><h1>Privacy Policy</h1><p class="upd">Last updated: December 21, 2026</p>
+<p><mark>Template only. Review against the Kenya Data Protection Act, 2019 and register with the Office of the Data Protection Commissioner if required.</mark></p>
+<h2>What we collect</h2><ul><li>Account details: name, email, phone number.</li><li>Payment details needed to process deposits and withdrawals.</li><li>Trading activity and basic device and log data.</li></ul>
+<h2>Why we use it</h2><p>To run your account, process payments, prevent fraud, meet legal duties and provide support.</p>
+<h2>Sharing</h2><p>We share data only with providers needed to run the service (such as payment and hosting providers) <mark>[list them]</mark> and where the law requires it. We do not sell your personal data.</p>
+<h2>Your rights</h2><p>You can ask to access, correct or delete your data. Contact us through <a href="#support">Support</a>.</p>
+<h2>Retention and security</h2><p>We keep data only as long as needed <mark>[state periods]</mark> and protect it with encryption in transit and access controls.</p>
+<h2>Controller</h2><p><mark>[Company name and contact]</mark></p></main>
+
+<!-- SUPPORT -->
+<main class="view doc" id="v-support" hidden data-title="Support"><h1>Support</h1><p class="upd">Tell us what you need help with.</p>
+<div class="card"><form id="sf"><label for="sn">Name</label><input id="sn" autocomplete="name"><label for="se">Email</label><input id="se" type="email" autocomplete="email"><label for="sm">Message</label><textarea id="sm"></textarea><button class="btn" type="submit">Send message</button><div class="note" id="snote"></div></form></div>
+<p style="margin-top:20px">Email: <mark>[support@yourdomain]</mark></p></main>
+
+<!-- FORGOT -->
+<main class="view doc" id="v-forgot" hidden data-title="Reset password"><h1>Reset your password</h1><p class="upd">Enter your email and we will send a reset link.</p>
+<div class="card"><form id="ff"><label for="fe">Email</label><input id="fe" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="submit">Send reset link</button><div class="note" id="fnote"></div></form></div>
+<p style="margin-top:20px"><a href="#login">Back to sign in</a></p></main>
+
+<!-- DOWNLOAD -->
+<main class="view doc" id="v-download" hidden data-title="Download the app"><h1>Trade on the go</h1><p class="upd">TagOption for Android, iPhone and desktop</p>
+<div class="card"><p>Install TagOption as an app: its own icon, full screen, and it opens even with a weak connection. No app store needed.</p>
+<button class="btn" id="installbtn" type="button">Install app</button>
+<div class="note show" id="installnote" style="margin-top:16px"></div></div>
+<div class="card"><h2 style="margin-top:0">Install by hand</h2><ul><li><b>Android (Chrome):</b> menu (⋮) → Install app.</li><li><b>iPhone (Safari):</b> Share → Add to Home Screen.</li><li><b>Desktop (Chrome / Edge):</b> install icon in the address bar.</li></ul></div></main>
+
+<!-- DEMO -->
+<div class="view" id="v-demo" hidden data-title="Trading">
+<header class="dtop tt-top"><a class="logo" href="#home">Tag<span>Option</span></a><span class="dbadge" id="d-acct-badge">PRACTICE</span>
+<div class="tt-acct"><button type="button" id="acct-practice" class="on">Practice</button><button type="button" id="acct-live">Live</button></div>
+<nav class="tt-nav"><a href="#hub">Hub</a><a href="#hub">History</a><a href="#deposit">Deposit</a><a href="#withdraw">Withdraw</a><a href="#chat">Chat</a><a href="#account">Account</a></nav>
+<div class="dr tt-right-top"><span id="d-user"></span><span>Balance <b id="d-bal">$10,000.00</b></span><button type="button" class="tt-theme" id="d-theme" aria-label="Switch light and dark mode" title="Light or dark">☀</button><button type="button" class="dbell" id="d-bell" aria-label="Notifications">🔔<span class="dbadge2" id="d-badge"></span></button><a class="tt-dep" href="#deposit">Deposit</a><button id="d-reset" type="button">Reset</button><a href="#register" id="d-cta">Create free account</a></div></header>
+<div class="notes" id="d-notes" hidden></div>
+<div class="tt-body">
+  <aside class="tt-left">
+    <div class="dtabs" id="d-tabs"><button type="button" data-tab="open">Open</button><button type="button" data-tab="closed">Closed</button><button type="button" data-tab="all" class="on">All</button><button type="button" data-tab="tx">Transactions</button></div>
+    <div id="d-list"><p class="tt-empty">No trades yet. Place one from the controls on the right.</p></div>
+  </aside>
+  <section class="tt-chart">
+    <div class="tt-price">
+      <select id="d-asset" aria-label="Asset"></select>
+      <div style="text-align:right"><div id="d-price">-</div><div id="d-chg" class="up">+0.00%</div><div id="d-feed" style="font-size:.75rem;color:var(--mute)"></div></div>
+    </div>
+    <div class="tt-tools" id="d-tools"><button type="button" data-ct="line">Line</button><button type="button" data-ct="area" class="on">Area</button><span class="sep"></span><button type="button" data-z="20">20 ticks</button><button type="button" data-z="40">40 ticks</button><button type="button" data-z="80" class="on">All 80</button><span class="sep"></span><button type="button" id="d-ma-btn">Moving average</button></div>
+    <div class="tt-chartbox"><svg id="d-svg" viewBox="0 0 600 280" preserveAspectRatio="none"><defs><linearGradient id="dg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3B82F6" stop-opacity=".3"/><stop offset="1" stop-color="#3B82F6" stop-opacity="0"/></linearGradient></defs><path id="d-area" fill="url(#dg)"/><path id="d-ln" fill="none" stroke="#3B82F6" stroke-width="2.5"/><path id="d-ma" fill="none" stroke="#facc15" stroke-width="1.5"/><line id="d-entry" x1="0" x2="600" stroke="#facc15" stroke-dasharray="6 5" stroke-width="1.5" visibility="hidden"/></svg></div>
+  </section>
+  <aside class="dpanel tt-right">
+    <div class="tt-contracts" id="d-contracts"><button type="button" data-c="rise_fall" class="on">Rise / Fall</button><button type="button" data-c="even_odd">Even / Odd</button><button type="button" data-c="match_differ">Match / Differ</button><button type="button" data-c="over_under">Over / Under</button></div>
+    <div class="tt-modes"><button type="button" class="on" data-mode="stake">Enter stake</button><button type="button" data-mode="payout">Enter return</button></div><label for="d-stake" id="d-stake-lbl">Stake (USD)</label>
+    <div class="tt-stake"><button type="button" class="tt-step" id="d-minus" aria-label="Decrease stake">−</button><input id="d-stake" type="number" min="1" step="1" value="10" aria-label="Stake"><button type="button" class="tt-step" id="d-plus" aria-label="Increase stake">+</button></div>
+    <div class="presets" id="d-presets"><button type="button" data-v="1">$1</button><button type="button" data-v="5">$5</button><button type="button" data-v="10" class="on">$10</button><button type="button" data-v="25">$25</button><button type="button" data-v="50">$50</button><button type="button" data-v="100">$100</button></div>
+    <label>Duration</label><div class="durs" id="d-durs"><button type="button" data-s="15">15s</button><button type="button" data-s="30" class="on">30s</button><button type="button" data-s="60">60s</button></div>
+    <div class="pay">Payout <b>85%</b> · Return <b id="d-ret">$18.50</b></div>
+    <div class="tt-digits" id="d-digits"></div>
+    <div id="d-ticksrow" hidden><label for="d-ticks">Ticks</label><select id="d-ticks"><option>1</option><option>2</option><option>3</option><option selected>5</option><option>10</option></select></div>
+    <div id="d-digitrow" hidden><label id="d-digit-lbl" for="d-digit">Digit</label><select id="d-digit"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></div>
+    <div class="tb"><button class="hi" id="d-up" type="button">Higher ▲</button><button class="lo" id="d-dn" type="button">Lower ▼</button></div>
+    <div class="msg" id="d-msg" style="display:none;margin-top:12px;font-size:.9rem;color:#f87171"></div>
+  </aside>
+</div>
+</div>
+
+<!-- NEW PASSWORD (opened from the reset email link) -->
+<main class="view doc" id="v-reset" hidden data-title="New password"><h1>Set a new password</h1><p class="upd">Choose a password of at least 8 characters.</p>
+<div class="card"><form id="nf"><label for="np">New password</label><input id="np" type="password" autocomplete="new-password"><button class="btn" type="submit">Update password</button><div class="note" id="nnote"></div></form></div></main>
+
+<!-- LOGIN -->
+<div class="view authpage" id="v-login" hidden data-title="Sign in"><aside class="left"><div class="brand"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>TagOption</div><h2>Trade smarter with real-time markets</h2><p>Access 100+ assets, lightning execution, and up to 85% returns — all from one powerful platform.</p><div class="astats"><div><b>1M+</b><span>Traders</span></div><div><b>100+</b><span>Assets</span></div><div><b>85%</b><span>Payout</span></div></div></aside><main class="right"><button class="theme" onclick="th()" aria-label="Toggle theme"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><form class="form" id="lf" novalidate><h1>Welcome back</h1><p class="sub">Sign in to your account to continue</p><label class="l" for="l-email">Email</label><div class="f"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="l-email" type="email" placeholder="you@example.com" autocomplete="email"></div><label class="l" for="l-pw">Password</label><div class="f"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="l-pw" type="password" placeholder="Enter your password" autocomplete="current-password"><button type="button" class="eye" aria-label="Show password" onclick="tg(this)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><div class="row"><label><input type="checkbox" id="l-rem"> Remember me</label><a href="#forgot">Forgot password?</a></div><button class="btn" id="l-go" type="submit">Sign In <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div class="msg" id="l-msg" role="alert"></div><p class="alt">Don't have an account? <a href="#register">Create account</a></p><p class="arisk">Binary options carry a high risk of losing your entire stake.</p></form></main></div>
+
+<!-- REGISTER -->
+<div class="view authpage" id="v-register" hidden data-title="Create account"><aside class="left"><div class="brand"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>TagOption</div><h2>Start trading in under a minute</h2><p>Create a free account and get access to 100+ assets, fast execution and up to 85% returns.</p><div class="astats"><div><b>1M+</b><span>Traders</span></div><div><b>100+</b><span>Assets</span></div><div><b>85%</b><span>Payout</span></div></div></aside><main class="right"><button class="theme" onclick="th()" aria-label="Toggle theme"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><form class="form" id="rf" novalidate><h1>Create your account</h1><p class="sub">Free to sign up. No documents needed to start.</p><label class="l" for="r-name">Full name</label><div class="f"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><input id="r-name" type="text" placeholder="Your full name" autocomplete="name"></div><label class="l" for="r-email">Email</label><div class="f"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="r-email" type="email" placeholder="you@example.com" autocomplete="email"></div><label class="l" for="r-phone">Phone (M-Pesa)</label><div class="f"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><input id="r-phone" type="tel" placeholder="07XX XXX XXX" autocomplete="tel"></div><label class="l" for="r-pw">Password</label><div class="f"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="r-pw" type="password" placeholder="At least 8 characters" autocomplete="new-password"><button type="button" class="eye" aria-label="Show password" onclick="tg(this)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div><label class="l" for="r-pw2">Confirm password</label><div class="f"><svg class="i" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="r-pw2" type="password" placeholder="Repeat your password" autocomplete="new-password"></div><label class="chk"><input type="checkbox" id="r-age"> I am 18 or older.</label><label class="chk"><input type="checkbox" id="r-risk"> I understand I can lose my entire stake.</label><label class="chk"><input type="checkbox" id="r-terms"> I agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</label><button class="btn" id="r-go" type="submit">Create account</button><div class="msg" id="r-msg" role="alert"></div><p class="alt">Already have an account? <a href="#login">Sign in</a></p></form></main></div>
+
+<!-- ADMIN SIGN-IN (not linked from the public site) -->
+<main class="view doc" id="v-admin-login" hidden data-title="Admin sign in"><h1>Admin sign in</h1><p class="upd">Restricted to authorised administrators.</p>
+<div class="card"><form id="af" novalidate><label for="ae">Admin email</label><input id="ae" type="email" autocomplete="username"><label for="ap">Password</label><input id="ap" type="password" autocomplete="current-password"><button class="btn" id="ago" type="submit">Sign in to admin</button><div class="note" id="amsg"></div></form></div></main>
+
+<!-- Shown only while an admin is signed in -->
+<a class="adm-fab" id="adm-fab" href="#admin" title="Admin panel" aria-label="Admin panel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></a>
+
+<!-- ADMIN (access is enforced by Supabase row-level security, not by this page) -->
+<main class="view adm" id="v-admin" hidden data-title="Admin">
+<div class="adm-top"><a class="logo" href="#home">Tag<span>Option</span></a><span class="dbadge">ADMIN</span>
+<div class="adm-r"><button id="a-refresh" type="button">Refresh</button><button id="a-out" type="button">Sign out</button></div></div>
+<h2>Transactions</h2>
+<div class="adm-filters">
+  <select id="f-status" aria-label="Status"><option value="all">All statuses</option><option value="open">Open</option><option value="won">Won</option><option value="lost">Lost</option><option value="draw">Draw</option></select>
+  <select id="f-asset" aria-label="Asset"><option value="all">All assets</option><option value="V10">Volatility 10</option><option value="V25">Volatility 25</option><option value="BTC">BTC/USD</option><option value="EUR">EUR/USD</option></select>
+  <input id="f-q" type="search" placeholder="Search user email" aria-label="Search user email">
+  <label class="adm-chk"><input type="checkbox" id="a-auto" checked> Auto-refresh (30s)</label>
+  <button type="button" id="a-export">Export CSV</button>
+</div>
+<div id="a-tx-stats"></div>
+<div id="a-tx-body"><p class="adm-empty">Loading...</p></div>
+<h2>Live chat</h2>
+<div id="ch-list"><p class="adm-empty">Loading...</p></div>
+<div class="chat-box">
+  <div class="chat-head" id="ch-title">Select a conversation</div>
+  <div class="cmsgs" id="ch-msgs"></div>
+  <form id="chf" class="chat-form" novalidate><textarea id="ch-reply" maxlength="2000" placeholder="Type a reply..." aria-label="Reply"></textarea><button type="submit">Send</button></form>
+</div>
+<h2>Audit log</h2>
+<div class="adm-filters"><input id="au-q" type="search" placeholder="Filter by action, admin or target" aria-label="Filter audit log"></div>
+<div id="a-audit"><p class="adm-empty">Loading...</p></div>
+<h2>Identity checks</h2>
+<div id="kyc-admin"><p class="adm-empty">Loading...</p></div>
+<div id="a-body"><p class="adm-empty">Loading...</p></div>
+</main>
+
+<!-- TWO-FACTOR CODE -->
+<main class="view doc" id="v-mfa" hidden data-title="Two-factor code"><h1>Two-factor code</h1><p class="upd">Enter the 6-digit code from your authenticator app.</p>
+<div class="card"><form id="mfaf" novalidate><label for="mfa-code">Code</label><input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button class="btn" type="submit">Verify</button><div class="note" id="mfanote"></div></form></div></main>
+
+<!-- ACCOUNT -->
+<main class="view doc" id="v-account" hidden data-title="Account"><h1>Your account</h1><p class="upd">Update your details and password.</p>
+<div class="card" id="ac-guest" hidden><p>You are not signed in. <a href="#login">Sign in</a> to manage your account.</p></div>
+<div id="ac-main" hidden>
+<div class="card"><h2 style="margin-top:0">Profile</h2><form id="pf" novalidate><label for="pn">Full name</label><input id="pn" autocomplete="name"><label for="pe">Email</label><input id="pe" disabled><label for="pp">Phone (M-Pesa)</label><input id="pp" type="tel" autocomplete="tel"><button class="btn" type="submit">Save profile</button><div class="note" id="pnote"></div></form></div>
+<div class="card"><h2 style="margin-top:0">Change password</h2><form id="cpf" novalidate><label for="cp1">New password</label><input id="cp1" type="password" autocomplete="new-password"><label for="cp2">Confirm new password</label><input id="cp2" type="password" autocomplete="new-password"><button class="btn" type="submit">Update password</button><div class="note" id="cpnote"></div></form></div>
+<div class="card"><h2 style="margin-top:0">Two-factor authentication</h2>
+<p id="tf-state">Checking...</p>
+<div id="tf-setup" hidden><p class="upd">Scan this QR code with an authenticator app such as Google Authenticator or Microsoft Authenticator, then enter the 6-digit code it shows.</p>
+<div id="tf-qr" style="background:#fff;display:inline-block;padding:8px;border-radius:10px;max-width:200px"></div>
+<p class="upd">Can't scan? Enter this key in your app: <b id="tf-secret" style="word-break:break-all"></b></p>
+<form id="tfv" novalidate><label for="tf-code">6-digit code</label><input id="tf-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><button class="btn" type="submit">Turn on</button><div class="note" id="tfnote"></div></form></div>
+<button class="btn" id="tf-start" type="button">Set up two-factor</button>
+<button class="btn" id="tf-off" type="button" hidden style="background:var(--inp);color:var(--text)">Turn off two-factor</button>
+<div class="note" id="tfoff-note"></div>
+<p class="upd" style="margin-top:12px">Admin accounts must keep two-factor on to use the admin panel.</p></div>
+
+<div class="card"><h2 style="margin-top:0">Identity verification</h2>
+<p id="kyc-state">Checking...</p>
+<form id="kycf" novalidate hidden>
+<label for="ky-name">Full name (as on your ID)</label><input id="ky-name" autocomplete="name">
+<label for="ky-dob">Date of birth</label><input id="ky-dob" type="date">
+<label for="ky-nat">Nationality</label><input id="ky-nat">
+<label for="ky-type">ID type</label><select id="ky-type"><option value="national_id">National ID</option><option value="passport">Passport</option></select>
+<label for="ky-num">ID number</label><input id="ky-num" inputmode="text" autocomplete="off">
+<label for="ky-front">Front of ID (JPG or PNG, max 5 MB)</label><input id="ky-front" type="file" accept="image/jpeg,image/png">
+<label for="ky-back">Back of ID (if your ID has one)</label><input id="ky-back" type="file" accept="image/jpeg,image/png">
+<label for="ky-self">Selfie holding your ID</label><input id="ky-self" type="file" accept="image/jpeg,image/png">
+<button class="btn" type="submit">Submit for review</button><div class="note" id="kynote"></div>
+</form></div>
+
+<div class="card"><h2 style="margin-top:0">Responsible trading</h2>
+<p id="rl-now" style="margin-bottom:12px">Loading your limits...</p>
+<form id="rlf" novalidate>
+<label for="rl-stake">Daily stake limit (USD, blank for none)</label><input id="rl-stake" type="number" min="1" step="1" inputmode="decimal">
+<label for="rl-loss">Daily loss limit (USD, blank for none)</label><input id="rl-loss" type="number" min="1" step="1" inputmode="decimal">
+<label for="rl-excl">Self-exclude for (days, 0 for none)</label><input id="rl-excl" type="number" min="0" max="365" step="1" value="0">
+<p class="upd" style="margin-top:12px">Lowering a limit applies straight away. Raising or removing one takes effect after 24 hours. Self-exclusion can be extended but never shortened.</p>
+<button class="btn" type="submit">Save limits</button><div class="note" id="rlnote"></div>
+</form></div>
+<div class="card"><button class="btn" id="ac-out" type="button" style="background:var(--red)">Sign out</button></div>
+</div></main>
+
+<!-- SUPPORT CHAT (user side) -->
+<main class="view doc" id="v-chat" hidden data-title="Support chat"><h1>Support chat</h1><p class="upd">Send a message and our support team will reply here.</p>
+<div class="card" id="cm-guest" hidden><p>Please <a href="#login">sign in</a> to chat with support.</p></div>
+<div class="chat-box" id="cm-box" hidden><div class="chat-head">Conversation with support</div><div class="cmsgs" id="cm-msgs"></div>
+<form id="cmf" class="chat-form" novalidate><textarea id="cm-text" maxlength="2000" placeholder="Type your message..." aria-label="Message"></textarea><button type="submit">Send</button></form></div>
+</main>
+
+<!-- TRADER'S HUB -->
+<main class="view doc" id="v-hub" hidden data-title="Trader's Hub"><h1>Trader's Hub</h1><p class="upd" id="hb-greet">Your account at a glance.</p>
+<div class="card" id="hb-guest" hidden><p>Please <a href="#login">sign in</a> to see your hub.</p></div>
+<div id="hb-main" hidden>
+  <div class="adm-stats" id="hb-stats"></div>
+  <p style="margin:20px 0 4px"><a class="btn" href="#demo">Trade</a> <a class="btn" href="#chat">Support chat</a> <a class="btn" href="#account">Account</a></p>
+  <h2>Recent trades</h2>
+  <div id="hb-explain"></div>
+  <div id="hb-trades"><p class="adm-empty">Loading...</p></div>
+  <p class="upd" style="margin-top:24px">Deposits and withdrawals are not available yet.</p>
+</div>
+</main>
+
+<!-- DEPOSIT -->
+<main class="view doc" id="v-deposit" hidden data-title="Deposit"><h1>Deposit</h1>
+<p class="upd" id="dp-status">Checking deposit status...</p>
+<div class="card" id="dp-pick">
+  <p style="margin-top:0">Choose how you'd like to fund your account.</p>
+  <button type="button" class="dp-opt" data-m="mpesa"><span class="dp-ic">📱</span><span><b>M-Pesa</b><small>Pay from your mobile money account</small></span><span class="dp-go">›</span></button>
+  <button type="button" class="dp-opt" data-m="usdt_trc20"><span class="dp-ic">₮</span><span><b>USDT (TRC20)</b><small>Send USDT on the Tron network to your personal deposit address</small></span><span class="dp-go">›</span></button>
+  <button type="button" class="dp-opt" data-m="card"><span class="dp-ic">💳</span><span><b>Card</b><small>Visa or Mastercard through our payment partner</small></span><span class="dp-go">›</span></button>
+</div>
+<div class="card" id="dp-form" hidden>
+  <h2 id="dp-title" style="margin-top:0"></h2>
+  <p id="dp-desc" class="upd"></p>
+  <form id="dpf" novalidate>
+    <label for="dp-amt">Amount (USD, minimum $10)</label>
+    <input id="dp-amt" type="number" min="10" step="1" value="10" inputmode="decimal">
+    <button class="btn" type="submit">Continue</button>
+    <div class="note" id="dpnote"></div>
+  </form>
+  <p style="margin-top:14px"><button type="button" class="btn" id="dp-back" style="background:var(--inp);color:var(--text)">Choose a different method</button></p>
+</div>
+<div class="card" id="dp-guest" hidden><p>Please <a href="#login">sign in</a> to deposit.</p></div>
+</main>
+
+<!-- WITHDRAW -->
+<main class="view doc" id="v-withdraw" hidden data-title="Withdraw"><h1>Withdraw</h1>
+<p class="upd" id="wd-status">Checking...</p>
+<div class="card" id="wd-guest" hidden><p>Please <a href="#login">sign in</a> to withdraw.</p></div>
+<div class="card" id="wd-card" hidden>
+  <form id="wdf" novalidate>
+    <label for="wd-method">Method</label>
+    <select id="wd-method"><option value="mpesa">M-Pesa (phone number)</option><option value="usdt_trc20">USDT (TRC20 wallet address)</option></select>
+    <label for="wd-amt">Amount (USD, minimum $10)</label>
+    <input id="wd-amt" type="number" min="10" step="1" value="10" inputmode="decimal">
+    <label for="wd-dest">Where should the money go?</label>
+    <input id="wd-dest" autocomplete="off">
+    <button class="btn" type="submit">Request withdrawal</button>
+    <div class="note" id="wdnote"></div>
+  </form>
+</div>
+<p class="upd" style="margin-top:14px">Withdrawals need two-factor sign-in and an approved identity check. Demo balances can't be withdrawn.</p>
+</main>
+
+<div class="docfoot">© 2026 TagOption · <a href="#terms">Terms</a> · <a href="#privacy">Privacy</a> · <a href="#support">Support</a></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+
+/* Router: #home (default), #terms, #privacy, #support, #forgot, #download, #login, #register */
+var pendingScroll=null;
+function route(){
+  var id=(location.hash||'#home').slice(1);
+  var el=document.getElementById('v-'+id)||document.getElementById('v-home');
+  if(!document.getElementById('v-'+id))id='home';
+  if(id==='admin')loadAdmin();
+  if(id==='account')loadAccount();
+  if(id==='chat')loadChat();
+  if(id==='hub')loadHub();
+  if(id==='deposit')loadDeposit();
+  if(id==='withdraw')loadWithdraw();
+  document.querySelectorAll('.view').forEach(function(v){v.hidden=(v!==el)});
+  document.body.classList.toggle('home',id==='home');
+  document.body.classList.toggle('auth',id==='login'||id==='register'||id==='demo');
+  document.title=(el.dataset.title?el.dataset.title+' - ':'')+(id==='home'?'TagOption - Binary Trading Platform':'TagOption');
+  if(pendingScroll){var s=document.getElementById(pendingScroll);pendingScroll=null;if(s){s.scrollIntoView();return}}
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-scroll]');if(!a)return;
+  e.preventDefault();var id=a.dataset.scroll;
+  if(location.hash&&location.hash!=='#home'){pendingScroll=id;location.hash='#home'}
+  else document.getElementById(id).scrollIntoView();
+});
+window.addEventListener('hashchange',route);route();
+
+/* ===== Supabase config: paste your values from Project Settings > API ===== */
+var SUPABASE_URL='https://pbiuossazttrutocgwbi.supabase.co',SUPABASE_ANON_KEY='sb_publishable_Lmldjzp3Xjgrjkc_nLB3VA_I-7pZ3HH';
+var sb=null;try{if(window.supabase&&SUPABASE_URL.indexOf('YOUR-')<0)sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY)}catch(e){}
+function needSb(){if(!sb)throw new Error('Supabase is not configured yet. Add your project URL and anon key at the top of the script.')}
+var navHTML=g0('navauth')?g0('navauth').innerHTML:'';
+function g0(i){return document.getElementById(i)}
+var userId=null;
+function setUser(u){
+  userId=u?u.id:null;
+  if(userId)loadMyTrades();else if(typeof trades!=='undefined'){trades=[];bal=10000;acct='demo';notes=[];unread=0;dview();dlist();renderNotes()}
+  var n=g0('navauth');
+  if(n)n.innerHTML=u?'<a class="btn" href="#demo">Demo</a><a class="btn primary" href="#home" id="out">Log out</a>':navHTML;
+  g0('d-user').textContent=u?u.email:'';
+  var c=g0('d-cta');c.textContent=u?'Deposit (coming soon)':'Create free account';c.href=u?'#demo':'#register';
+}
+document.addEventListener('click',function(e){if(e.target.id==='out'){e.preventDefault();if(sb)sb.auth.signOut();else setUser(null)}});
+if(sb){
+  sb.auth.getSession().then(function(r){setUser(r.data.session&&r.data.session.user);refreshAdminIcon();if(location.hash==='#admin')loadAdmin()});
+  sb.auth.onAuthStateChange(function(ev,s){setUser(s&&s.user);refreshAdminIcon();if(ev==='PASSWORD_RECOVERY')location.hash='#reset';if(location.hash==='#admin')loadAdmin()});
+}
+
+/* ===== Login / Register / Forgot / Reset ===== */
+function tg(b){var i=b.parentNode.querySelector('input');i.type=i.type==='password'?'text':'password'}
+function th(){var r=document.documentElement,l=r.dataset.theme==='light';r.dataset.theme=l?'dark':'light';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}}
+function g(i){return document.getElementById(i)}
+function say(id,m,ok){var e=g(id);e.textContent=m;e.className=e.className.replace(/\b(show|ok)\b/g,'').trim()+' show'+(ok?' ok':'');e.style.display='block';return false}
+function mail(v){return /^\S+@\S+\.\S+$/.test(v)}
+g('lf').addEventListener('submit',async function(e){e.preventDefault();
+var email=g('l-email').value.trim(),pw=g('l-pw').value,E=function(m){return say('l-msg',m)};
+if(!mail(email))return E('Enter a valid email address.');
+if(!pw)return E('Enter your password.');
+g('l-go').disabled=true;
+try{needSb();var r=await sb.auth.signInWithPassword({email:email,password:pw});if(r.error)throw r.error;if(await needsMfa()){mfaNext='#demo';location.hash='#mfa';return}location.hash='#demo'}
+catch(x){E(x.message)}finally{g('l-go').disabled=false}});
+g('rf').addEventListener('submit',async function(e){e.preventDefault();
+var n=g('r-name').value.trim(),email=g('r-email').value.trim(),ph=g('r-phone').value.replace(/[\s-]/g,''),pw=g('r-pw').value,E=function(m){return say('r-msg',m)};
+if(n.length<2)return E('Enter your full name.');
+if(!mail(email))return E('Enter a valid email address.');
+if(!/^(\+?254|0)[17]\d{8}$/.test(ph))return E('Enter a valid Kenyan phone number, e.g. 0712345678.');
+if(pw.length<8)return E('Password must be at least 8 characters.');
+if(pw!==g('r-pw2').value)return E('Passwords do not match.');
+if(!g('r-age').checked)return E('You must be 18 or older.');
+if(!g('r-risk').checked)return E('Please confirm you understand the risk.');
+if(!g('r-terms').checked)return E('Please accept the Terms and Privacy Policy.');
+g('r-go').disabled=true;
+try{needSb();var r=await sb.auth.signUp({email:email,password:pw,options:{data:{name:n,phone:ph},emailRedirectTo:location.href.split('#')[0]}});if(r.error)throw r.error;
+ if(r.data.session)location.hash='#demo';else say('r-msg','Account created. Check your email to confirm it, then sign in.',true)}
+catch(x){E(x.message)}finally{g('r-go').disabled=false}});
+g('ff').addEventListener('submit',async function(e){e.preventDefault();var em=g('fe').value.trim();
+if(!mail(em))return say('fnote','Enter a valid email address.');
+try{needSb();var r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});if(r.error)throw r.error;say('fnote','If that email has an account, a reset link is on its way.',true)}
+catch(x){say('fnote',x.message)}});
+g('nf').addEventListener('submit',async function(e){e.preventDefault();var p=g('np').value;
+if(p.length<8)return say('nnote','Password must be at least 8 characters.');
+try{needSb();var r=await sb.auth.updateUser({password:p});if(r.error)throw r.error;say('nnote','Password updated. Taking you to the demo...',true);setTimeout(function(){location.hash='#demo'},1200)}
+catch(x){say('nnote',x.message)}});
+g('sf').addEventListener('submit',async function(e){e.preventDefault();
+var nm=g('sn').value.trim(),em=g('se').value.trim(),msg=g('sm').value.trim(),form=this,btn=form.querySelector('button');
+if(!mail(em))return say('snote','Enter a valid email address.');
+if(msg.length<5)return say('snote','Please write a message of at least 5 characters.');
+btn.disabled=true;
+try{needSb();var u=(await sb.auth.getUser()).data.user;
+ var r=await sb.from('support_messages').insert({name:nm||null,email:em,message:msg,user_id:u?u.id:null});if(r.error)throw r.error;
+ form.reset();say('snote','Thanks, we received your message and will reply by email.',true)}
+catch(x){say('snote',x.message)}finally{btn.disabled=false}});
+
+/* ===== Admin sign-in and floating admin icon ===== */
+async function refreshAdminIcon(){
+  var fab=g('adm-fab');if(!fab)return;
+  var ok=false;
+  if(sb){
+    var s=(await sb.auth.getSession()).data.session;
+    if(s){var r=await sb.rpc('is_admin');ok=!r.error&&r.data===true}
+  }
+  fab.className='adm-fab'+(ok?' show':'');
+}
+g('af').addEventListener('submit',async function(e){e.preventDefault();
+  var em=g('ae').value.trim(),pw=g('ap').value;
+  if(!mail(em))return say('amsg','Enter a valid email address.');
+  if(!pw)return say('amsg','Enter your password.');
+  g('ago').disabled=true;
+  try{
+    needSb();
+    var r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error;
+    if(await needsMfa()){mfaNext='#admin';location.hash='#mfa';return}
+    var ad=await sb.rpc('is_admin');
+    if(ad.error||ad.data!==true){
+      var f=await sb.auth.mfa.listFactors();
+      var hasMfa=((f.data&&f.data.totp)||[]).some(function(x){return x.status==='verified'});
+      await sb.auth.signOut();
+      throw new Error(hasMfa?'This account does not have admin access.':'Admins must turn on two-factor authentication first. Sign in, open Account, and set it up.');
+    }
+    refreshAdminIcon();
+    location.hash='#admin';
+  }catch(x){say('amsg',x.message)}
+  finally{g('ago').disabled=false}
+});
+
+/* ===== Admin ===== */
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmtDate(t){return t?new Date(t).toLocaleString():'-'}
+function aset(h){g('a-body').innerHTML=h}
+async function loadAdmin(){
+  if(!sb){aset('<p class="adm-empty">Supabase is not configured yet.</p>');return}
+  var s=(await sb.auth.getSession()).data.session;
+  if(!s){aset('<p class="adm-empty">Sign in with an admin account to continue. <a href="#admin-login">Admin sign in</a></p>');return}
+  aset('<p class="adm-empty">Checking access...</p>');
+  var ad=await sb.rpc('is_admin');
+  if(ad.error||ad.data!==true){if(await needsMfa()){mfaNext='#admin';location.hash='#mfa';return}aset('<p class="adm-empty">This account does not have admin access.</p>');g('a-tx-body').innerHTML='';g('a-tx-stats').innerHTML='';isAdmin=false;return}
+  isAdmin=true;
+  var q=await Promise.all([
+    sb.from('support_messages').select('*').order('created_at',{ascending:false}).limit(200),
+    sb.from('profiles').select('*').order('created_at',{ascending:false}).limit(500),
+    sb.from('trades').select('*, profiles(email, full_name)').order('opened_at',{ascending:false}).limit(1000)
+  ]);
+  var err=q[0].error||q[1].error;
+  if(err){aset('<p class="adm-empty">Could not load data: '+esc(err.message)+'</p>');return}
+  var msgs=q[0].data,users=q[1].data,unread=msgs.filter(function(m){return m.status!=='resolved'}).length;
+  var h='<div class="adm-stats">'+
+    '<div class="adm-stat"><b>'+users.length+'</b><span>Users</span></div>'+
+    '<div class="adm-stat"><b>'+msgs.length+'</b><span>Support messages</span></div>'+
+    '<div class="adm-stat"><b>'+unread+'</b><span>Open messages</span></div></div>';
+  h+='<h2>Support inbox</h2>';
+  if(!msgs.length)h+='<p class="adm-empty">No messages yet.</p>';
+  else{
+    h+='<div class="adm-wrap"><table class="adm-tbl"><thead><tr><th>Received</th><th>From</th><th>Message</th><th>Status</th><th></th></tr></thead><tbody>';
+    msgs.forEach(function(m){
+      var done=m.status==='resolved';
+      h+='<tr><td>'+esc(fmtDate(m.created_at))+'</td>'+
+        '<td>'+esc(m.name||'-')+'<br><span class="adm-sub">'+esc(m.email)+'</span></td>'+
+        '<td class="adm-msg">'+esc(m.message)+'</td>'+
+        '<td><span class="pill '+(done?'resolved':'open')+'">'+(done?'Resolved':'Open')+'</span></td>'+
+        '<td><button type="button" data-id="'+esc(m.id)+'" data-status="'+(done?'open':'resolved')+'">'+(done?'Reopen':'Mark resolved')+'</button></td></tr>';
+    });
+    h+='</tbody></table></div>';
+  }
+  h+='<h2>Users</h2>';
+  if(!users.length)h+='<p class="adm-empty">No users yet.</p>';
+  else{
+    h+='<div class="adm-wrap"><table class="adm-tbl"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead><tbody>';
+    users.forEach(function(u){
+      h+='<tr><td>'+esc(u.full_name||'-')+'</td><td>'+esc(u.email||'-')+'</td><td>'+esc(u.phone||'-')+'</td><td>'+esc(fmtDate(u.created_at))+'</td></tr>';
+    });
+    h+='</tbody></table></div>';
+  }
+  aset(h);
+  if(q[2].error)g('a-tx-body').innerHTML='<p class="adm-empty">Could not load transactions: '+esc(q[2].error.message)+'</p>';
+  else{txRows=q[2].data||[];renderTx()}
+  loadChatAdmin();
+  loadAudit();
+  loadKycAdmin();
+}
+var txRows=[];
+function admStat(v,l){return '<div class="adm-stat"><b>'+v+'</b><span>'+l+'</span></div>'}
+function txFilter(){
+  var st=g('f-status').value,as=g('f-asset').value,q=g('f-q').value.trim().toLowerCase();
+  return txRows.filter(function(t){
+    if(st!=='all'&&t.status!==st)return false;
+    if(as!=='all'&&t.asset!==as)return false;
+    if(q&&String((t.profiles&&t.profiles.email)||'').toLowerCase().indexOf(q)<0)return false;
+    return true;
+  });
+}
+function renderTx(){
+  var rows=txFilter(),openN=0,stake=0,paid=0,settledStake=0;
+  txRows.forEach(function(t){
+    stake+=+t.stake;
+    if(t.status==='open')openN++;else{paid+=+t.payout;settledStake+=+t.stake}
+  });
+  g('a-tx-stats').innerHTML='<div class="adm-stats">'+
+    admStat(txRows.length,'Trades')+admStat(openN,'Open')+admStat(money(stake),'Total staked')+
+    admStat(money(paid),'Paid to users')+admStat(money(settledStake-paid),'House result (settled)')+'</div>';
+  if(!rows.length){g('a-tx-body').innerHTML='<p class="adm-empty">'+(txRows.length?'No trades match these filters.':'No trades yet.')+'</p>';return}
+  var h='<div class="adm-wrap"><table class="adm-tbl"><thead><tr><th>Opened</th><th>User</th><th>Asset</th><th>Side</th><th>Duration</th><th>Stake</th><th>Entry</th><th>Exit</th><th>Payout</th><th>P&amp;L</th><th>Status</th></tr></thead><tbody>';
+  rows.forEach(function(t){
+    var pnl=t.status==='open'?'-':(t.pnl>=0?'+':'')+money(+t.pnl);
+    var label=t.status.charAt(0).toUpperCase()+t.status.slice(1);
+    h+='<tr><td>'+esc(fmtDate(t.opened_at))+'</td>'+
+      '<td>'+esc((t.profiles&&t.profiles.email)||'-')+'</td>'+
+      '<td>'+esc(t.asset)+'</td>'+
+      '<td>'+(t.direction==='higher'?'Higher ▲':'Lower ▼')+'</td>'+
+      '<td>'+t.duration_s+'s</td>'+
+      '<td>'+money(+t.stake)+'</td>'+
+      '<td>'+esc(t.entry_price)+'</td>'+
+      '<td>'+esc(t.exit_price==null?'-':t.exit_price)+'</td>'+
+      '<td>'+(t.status==='open'?'-':money(+t.payout))+'</td>'+
+      '<td>'+pnl+'</td>'+
+      '<td><span class="pill '+esc(t.status)+'">'+esc(label)+'</span></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  g('a-tx-body').innerHTML=h;
+}
+function exportTx(){
+  var cols=['opened_at','user_email','account','asset','direction','duration_s','stake','entry_price','exit_price','payout','pnl','status','expires_at','settled_at'];
+  var lines=[cols.join(',')].concat(txFilter().map(function(t){
+    return [t.opened_at,(t.profiles&&t.profiles.email)||'',t.account,t.asset,t.direction,t.duration_s,t.stake,t.entry_price,t.exit_price,t.payout,t.pnl,t.status,t.expires_at,t.settled_at]
+      .map(function(v){v=v==null?'':String(v);return '"'+v.replace(/"/g,'""')+'"'}).join(',');
+  }));
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'}));
+  a.download='tagoption-transactions-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+g('a-body').addEventListener('click',async function(e){
+  var b=e.target.closest('button[data-id]');if(!b||!sb)return;
+  b.disabled=true;
+  var r=await sb.from('support_messages').update({status:b.dataset.status}).eq('id',b.dataset.id);
+  if(r.error){alert('Could not update: '+r.error.message);b.disabled=false;return}
+  loadAdmin();
+});
+g('a-refresh').onclick=loadAdmin;
+['f-status','f-asset','f-q'].forEach(function(id){g(id).addEventListener('input',renderTx)});
+g('a-export').onclick=exportTx;
+
+/* ===== Support chat: admin side ===== */
+var isAdmin=false,chatRows=[],chatSel=null;
+async function loadChatAdmin(){
+  if(!sb||!isAdmin)return;
+  var r=await sb.from('chat_messages').select('id,user_id,sender,body,created_at,profiles(email,full_name)').order('created_at',{ascending:true}).limit(2000);
+  if(r.error){g('ch-list').innerHTML='<p class="adm-empty">Could not load chat: '+esc(r.error.message)+'</p>';return}
+  chatRows=r.data||[];
+  renderChatList();
+  if(chatSel)renderChatThread();
+}
+function renderChatList(){
+  var threads={};
+  chatRows.forEach(function(m){threads[m.user_id]={user_id:m.user_id,email:(m.profiles&&m.profiles.email)||'-',last:m}});
+  var list=Object.keys(threads).map(function(k){return threads[k]}).sort(function(a,b){return new Date(b.last.created_at)-new Date(a.last.created_at)});
+  if(!list.length){g('ch-list').innerHTML='<p class="adm-empty">No chats yet.</p>';return}
+  g('ch-list').innerHTML='<div class="adm-wrap"><table class="adm-tbl"><thead><tr><th>User</th><th>Last message</th><th>Time</th><th>Status</th></tr></thead><tbody>'+
+    list.map(function(th){
+      var waiting=th.last.sender==='user';
+      return '<tr class="chrow" data-u="'+esc(th.user_id)+'"><td>'+esc(th.email)+'</td><td>'+esc(th.last.body.slice(0,80))+'</td><td>'+esc(fmtDate(th.last.created_at))+'</td><td><span class="pill '+(waiting?'open':'resolved')+'">'+(waiting?'Awaiting reply':'Replied')+'</span></td></tr>';
+    }).join('')+'</tbody></table></div>';
+}
+function renderChatThread(){
+  var msgs=chatRows.filter(function(m){return m.user_id===chatSel});
+  g('ch-title').textContent=msgs.length?((msgs[0].profiles&&msgs[0].profiles.email)||'Conversation'):'Select a conversation';
+  g('ch-msgs').innerHTML=msgs.length?msgs.slice(-100).map(function(m){
+    return '<div class="cmsg '+(m.sender==='admin'?'me':'them')+'"><div>'+esc(m.body)+'</div><small>'+esc(fmtDate(m.created_at))+'</small></div>';
+  }).join(''):'<p class="adm-empty">No messages.</p>';
+  g('ch-msgs').scrollTop=g('ch-msgs').scrollHeight;
+}
+g('ch-list').addEventListener('click',function(e){
+  var tr=e.target.closest('tr[data-u]');if(!tr)return;
+  chatSel=tr.dataset.u;renderChatThread();
+});
+g('chf').addEventListener('submit',async function(e){e.preventDefault();
+  var body=g('ch-reply').value.trim();
+  if(!body||!chatSel)return;
+  var b=this.querySelector('button');b.disabled=true;
+  var r=await sb.from('chat_messages').insert({user_id:chatSel,sender:'admin',body:body});
+  b.disabled=false;
+  if(r.error){alert('Could not send: '+r.error.message);return}
+  g('ch-reply').value='';loadChatAdmin();
+});
+setInterval(function(){if(isAdmin&&!g('v-admin').hidden)loadChatAdmin()},10000);
+
+/* ===== Audit log (admin) ===== */
+var auRows=[];
+async function loadAudit(){
+  if(!sb||!isAdmin)return;
+  var r=await sb.from('admin_audit').select('*').order('created_at',{ascending:false}).limit(300);
+  if(r.error){g('a-audit').innerHTML='<p class="adm-empty">Could not load audit log: '+esc(r.error.message)+'</p>';return}
+  auRows=r.data||[];
+  renderAudit();
+}
+function renderAudit(){
+  var q=g('au-q').value.trim().toLowerCase();
+  var rows=auRows.filter(function(a){
+    return !q||(a.action+' '+(a.admin_email||'')+' '+(a.target_id||'')).toLowerCase().indexOf(q)>=0;
+  });
+  if(!rows.length){g('a-audit').innerHTML='<p class="adm-empty">'+(auRows.length?'No entries match.':'No admin actions recorded yet.')+'</p>';return}
+  g('a-audit').innerHTML='<div class="adm-wrap"><table class="adm-tbl"><thead><tr><th>When</th><th>Admin</th><th>Action</th><th>Target</th><th>Details</th></tr></thead><tbody>'+
+    rows.map(function(a){
+      return '<tr><td>'+esc(fmtDate(a.created_at))+'</td><td>'+esc(a.admin_email||'-')+'</td><td>'+esc(a.action)+'</td><td>'+esc(a.target_id||'-')+'</td><td>'+esc(JSON.stringify(a.details||{}))+'</td></tr>';
+    }).join('')+'</tbody></table></div>';
+}
+g('au-q').addEventListener('input',renderAudit);
+
+/* ===== Support chat: user side ===== */
+async function loadChat(){
+  if(!sb){g('cm-guest').hidden=false;g('cm-box').hidden=true;return}
+  var s=(await sb.auth.getSession()).data.session;
+  g('cm-guest').hidden=!!s;g('cm-box').hidden=!s;
+  if(s)renderUserChat();
+}
+async function renderUserChat(){
+  var r=await sb.from('chat_messages').select('sender,body,created_at').order('created_at',{ascending:true}).limit(200);
+  if(r.error){g('cm-msgs').innerHTML='<p class="adm-empty">Could not load messages: '+esc(r.error.message)+'</p>';return}
+  var m=r.data||[];
+  g('cm-msgs').innerHTML=m.length?m.map(function(x){
+    return '<div class="cmsg '+(x.sender==='user'?'me':'them')+'"><div>'+esc(x.body)+'</div><small>'+esc(fmtDate(x.created_at))+'</small></div>';
+  }).join(''):'<p class="adm-empty">No messages yet. Say hello.</p>';
+  g('cm-msgs').scrollTop=g('cm-msgs').scrollHeight;
+}
+g('cmf').addEventListener('submit',async function(e){e.preventDefault();
+  var body=g('cm-text').value.trim();
+  if(!body)return;
+  var s=(await sb.auth.getSession()).data.session;
+  if(!s)return;
+  var b=this.querySelector('button');b.disabled=true;
+  var r=await sb.from('chat_messages').insert({user_id:s.user.id,sender:'user',body:body});
+  b.disabled=false;
+  if(r.error){alert('Could not send: '+r.error.message);return}
+  g('cm-text').value='';renderUserChat();
+});
+setInterval(function(){if(!g('v-chat').hidden&&userId)renderUserChat()},10000);
+setInterval(function(){if(!g('v-admin').hidden&&g('a-auto').checked)loadAdmin()},30000);
+g('a-out').onclick=async function(){if(sb)await sb.auth.signOut();location.hash='#home'};
+
+/* ===== Trader's Hub ===== */
+function signed(n){return (n<0?'-':'+')+money(Math.abs(n))}
+async function loadHub(){
+  if(!sb){g('hb-guest').hidden=false;g('hb-main').hidden=true;return}
+  var s=(await sb.auth.getSession()).data.session;
+  g('hb-guest').hidden=!!s;g('hb-main').hidden=!s;
+  if(!s)return;
+  var uid=s.user.id;
+  var q=await Promise.all([
+    sb.from('profiles').select('full_name').eq('id',uid).maybeSingle(),
+    sb.from('demo_accounts').select('balance').eq('user_id',uid).maybeSingle(),
+    sb.from('trades').select('id,asset,direction,stake,entry_price,exit_price,payout,pnl,status,opened_at').eq('account','demo').order('opened_at',{ascending:false}).limit(500)
+  ]);
+  var name=(q[0].data&&q[0].data.full_name)||s.user.email;
+  g('hb-greet').textContent='Welcome back, '+name+'.';
+  if(q[2].error){
+    g('hb-stats').innerHTML='';
+    g('hb-trades').innerHTML='<p class="adm-empty">Could not load trades: '+esc(q[2].error.message)+'</p>';
+    return;
+  }
+  var bal=q[1].data?+q[1].data.balance:10000;
+  var rows=q[2].data||[];
+  var open=rows.filter(function(t){return t.status==='open'});
+  var settled=rows.filter(function(t){return t.status!=='open'});
+  var net=settled.reduce(function(sum,t){return sum+(+t.pnl)},0);
+  var won=settled.filter(function(t){return t.status==='won'}).length;
+  var rate=settled.length?Math.round(won/settled.length*100)+'%':'-';
+  g('hb-stats').innerHTML=admStat(money(bal),'Demo balance')+admStat(open.length,'Open trades')+
+    admStat(settled.length?signed(net):'-','Net P&L (settled)')+admStat(rate,'Win rate');
+  var recent=rows.slice(0,10);
+  if(!recent.length){g('hb-trades').innerHTML='<p class="adm-empty">No trades yet. Place one from the Trade screen.</p>';return}
+  var h='<div class="adm-wrap"><table class="adm-tbl"><thead><tr><th>Opened</th><th>Asset</th><th>Side</th><th>Stake</th><th>Entry</th><th>Exit</th><th>P&amp;L</th><th>Status</th><th></th></tr></thead><tbody>';
+  recent.forEach(function(t){
+    var label=t.status.charAt(0).toUpperCase()+t.status.slice(1);
+    var asset=AS[t.asset]?AS[t.asset].n.split(' (')[0]:t.asset;
+    h+='<tr><td>'+esc(fmtDate(t.opened_at))+'</td><td>'+esc(asset)+'</td><td>'+(t.direction==='higher'?'Higher ▲':'Lower ▼')+'</td>'+
+      '<td>'+money(+t.stake)+'</td><td>'+esc(t.entry_price)+'</td><td>'+esc(t.exit_price==null?'-':t.exit_price)+'</td>'+
+      '<td>'+(t.status==='open'?'-':signed(+t.pnl))+'</td>'+
+      '<td><span class="pill '+esc(t.status)+'">'+esc(label)+'</span></td>'+
+      '<td>'+(t.status==='open'?'':'<button type="button" data-explain="'+esc(t.id)+'">Explain</button>')+'</td></tr>';
+  });
+  g('hb-trades').innerHTML=h+'</tbody></table></div>';
+}
+
+/* ===== Two-factor sign-in ===== */
+var mfaNext='#demo';
+async function needsMfa(){
+  var a=await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  return !!(a.data&&a.data.nextLevel==='aal2'&&a.data.currentLevel!=='aal2');
+}
+g('mfaf').addEventListener('submit',async function(e){e.preventDefault();
+  var code=g('mfa-code').value.replace(/\s/g,'');
+  if(!/^\d{6}$/.test(code))return say('mfanote','Enter the 6-digit code.');
+  try{
+    needSb();
+    var f=await sb.auth.mfa.listFactors();
+    var t=((f.data&&f.data.totp)||[]).find(function(x){return x.status==='verified'});
+    if(!t)throw new Error('No authenticator app is set up on this account.');
+    var r=await sb.auth.mfa.challengeAndVerify({factorId:t.id,code:code});
+    if(r.error)throw r.error;
+    g('mfa-code').value='';
+    location.hash=mfaNext;
+  }catch(x){say('mfanote',x.message)}
+});
+var pendingFactor=null;
+async function loadTwoFA(){
+  var f=await sb.auth.mfa.listFactors();
+  var on=((f.data&&f.data.totp)||[]).some(function(x){return x.status==='verified'});
+  g('tf-state').textContent=on?'Two-factor authentication is on. You will be asked for a code from your authenticator app each time you sign in.':'Two-factor authentication is off. Turn it on to protect your account.';
+  g('tf-start').hidden=on;g('tf-off').hidden=!on;g('tf-setup').hidden=true;
+}
+g('tf-start').onclick=async function(){
+  var b=this;b.disabled=true;
+  try{
+    needSb();
+    var r=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'TagOption'});
+    if(r.error)throw r.error;
+    pendingFactor=r.data.id;
+    g('tf-qr').innerHTML=r.data.totp.qr_code;
+    g('tf-secret').textContent=r.data.totp.secret;
+    g('tf-setup').hidden=false;b.hidden=true;
+    g('tfnote').className='note';
+  }catch(x){say('tfnote',x.message)}
+  finally{b.disabled=false}
+};
+g('tfv').addEventListener('submit',async function(e){e.preventDefault();
+  var code=g('tf-code').value.replace(/\s/g,'');
+  if(!/^\d{6}$/.test(code))return say('tfnote','Enter the 6-digit code from your app.');
+  if(!pendingFactor)return say('tfnote','Start the set-up again.');
+  try{
+    needSb();
+    var r=await sb.auth.mfa.challengeAndVerify({factorId:pendingFactor,code:code});
+    if(r.error)throw r.error;
+    pendingFactor=null;g('tf-code').value='';g('tf-qr').innerHTML='';
+    loadTwoFA();
+    say('tfoff-note','Two-factor authentication is on.',true);
+  }catch(x){say('tfnote',x.message)}
+});
+g('tf-off').onclick=async function(){
+  if(!confirm('Turn off two-factor authentication? Your account will be less secure, and admin accounts lose admin access.'))return;
+  try{
+    needSb();
+    var f=await sb.auth.mfa.listFactors();
+    var t=((f.data&&f.data.totp)||[]).find(function(x){return x.status==='verified'});
+    if(!t)throw new Error('No authenticator app found.');
+    var r=await sb.auth.mfa.unenroll({factorId:t.id});if(r.error)throw r.error;
+    loadTwoFA();
+    say('tfoff-note','Two-factor authentication is off.',true);
+  }catch(x){say('tfoff-note',x.message)}
+};
+
+/* ===== Identity verification (user side) ===== */
+async function loadKyc(uid){
+  var r=await sb.from('kyc_cases').select('status,reject_reason').eq('user_id',uid).maybeSingle();
+  var c=r.data,st=c?c.status:'none',msg;
+  if(st==='none')msg='You have not submitted your identity documents yet. You need to be verified before you can make a deposit.';
+  else if(st==='pending')msg='Your documents are under review. We will let you know once they are checked.';
+  else if(st==='approved')msg='Your identity is verified.';
+  else msg='Your documents were not approved'+(c.reject_reason?': '+c.reject_reason:'.')+' You can submit them again below.';
+  g('kyc-state').textContent=msg;
+  g('kycf').hidden=!(st==='none'||st==='rejected');
+}
+function kycFile(inp,label){
+  var f=inp.files&&inp.files[0];
+  if(!f)return null;
+  if(f.size>5*1024*1024)throw new Error(label+' is larger than 5 MB.');
+  if(!/^image\/(jpeg|png)$/.test(f.type))throw new Error(label+' must be a JPG or PNG image.');
+  return f;
+}
+g('kycf').addEventListener('submit',async function(e){e.preventDefault();
+  var name=g('ky-name').value.trim(),dob=g('ky-dob').value,nat=g('ky-nat').value.trim(),type=g('ky-type').value,num=g('ky-num').value.trim();
+  if(name.length<3)return say('kynote','Enter your full name as it appears on your ID.');
+  if(!dob)return say('kynote','Enter your date of birth.');
+  if(nat.length<2)return say('kynote','Enter your nationality.');
+  if(!/^[0-9A-Za-z]{4,}$/.test(num))return say('kynote','Enter your ID number.');
+  var front,back,selfie;
+  try{front=kycFile(g('ky-front'),'Front of ID');back=kycFile(g('ky-back'),'Back of ID');selfie=kycFile(g('ky-self'),'Selfie');}
+  catch(x){return say('kynote',x.message)}
+  if(!front||!selfie)return say('kynote','Upload the front of your ID and a selfie holding it.');
+  var btn=this.querySelector('button');btn.disabled=true;
+  try{
+    needSb();
+    var s=(await sb.auth.getSession()).data.session;
+    if(!s)throw new Error('Sign in first.');
+    var uid=s.user.id,stamp=Date.now();
+    async function up(file,kind){
+      var path=uid+'/'+kind+'-'+stamp+'.'+(file.type==='image/png'?'png':'jpg');
+      var r=await sb.storage.from('kyc-docs').upload(path,file,{contentType:file.type,upsert:false});
+      if(r.error)throw r.error;
+      return path;
+    }
+    var fp=await up(front,'front');
+    var bp=back?await up(back,'back'):null;
+    var sp=await up(selfie,'selfie');
+    var r=await sb.rpc('submit_kyc',{p_full_name:name,p_dob:dob,p_nationality:nat,p_id_type:type,p_id_last4:num.slice(-4),p_front:fp,p_back:bp,p_selfie:sp});
+    if(r.error)throw r.error;
+    g('kycf').reset();
+    say('kynote','Documents submitted. We will review them shortly.',true);
+    loadKyc(uid);
+  }catch(x){say('kynote',x.message)}
+  finally{btn.disabled=false}
+});
+
+/* ===== Identity checks (admin side) ===== */
+var kycRows=[];
+async function loadKycAdmin(){
+  if(!sb||!isAdmin)return;
+  var r=await sb.from('kyc_cases').select('*, profiles(email)').order('submitted_at',{ascending:true}).limit(200);
+  if(r.error){g('kyc-admin').innerHTML='<p class="adm-empty">Could not load checks: '+esc(r.error.message)+'</p>';return}
+  kycRows=r.data||[];
+  if(!kycRows.length){g('kyc-admin').innerHTML='<p class="adm-empty">No identity checks yet.</p>';return}
+  var rows=kycRows.slice().sort(function(a,b){return (a.status==='pending'?0:1)-(b.status==='pending'?0:1)});
+  g('kyc-admin').innerHTML='<div class="adm-wrap"><table class="adm-tbl"><thead><tr><th>Submitted</th><th>Account</th><th>Name</th><th>Date of birth</th><th>Nationality</th><th>ID</th><th>Status</th><th>Documents</th><th></th></tr></thead><tbody>'+
+    rows.map(function(k){
+      var docs=[['Front',k.front_path],['Back',k.back_path],['Selfie',k.selfie_path]].filter(function(d){return d[1]});
+      var docBtns=docs.map(function(d){return '<button type="button" data-act="view" data-path="'+esc(d[1])+'">'+esc(d[0])+'</button>'}).join('');
+      var actions=k.status==='pending'?'<button type="button" data-act="approve" data-u="'+esc(k.user_id)+'">Approve</button> <button type="button" data-act="reject" data-u="'+esc(k.user_id)+'">Reject</button>':(k.status==='rejected'&&k.reject_reason?'Reason: '+esc(k.reject_reason):'-');
+      var label=k.status.charAt(0).toUpperCase()+k.status.slice(1);
+      return '<tr><td>'+esc(fmtDate(k.submitted_at))+'</td><td>'+esc((k.profiles&&k.profiles.email)||'-')+'</td><td>'+esc(k.full_name)+'</td><td>'+esc(k.date_of_birth)+'</td><td>'+esc(k.nationality)+'</td><td>'+esc(k.id_type==='passport'?'Passport':'National ID')+' ···'+esc(k.id_number_last4)+'</td><td><span class="pill '+(k.status==='approved'?'won':k.status==='rejected'?'lost':'open')+'">'+esc(label)+'</span></td><td>'+docBtns+'</td><td>'+actions+'</td></tr>';
+    }).join('')+'</tbody></table></div>';
+}
+g('kyc-admin').addEventListener('click',async function(e){
+  var b=e.target.closest('button[data-act]');if(!b)return;
+  var act=b.dataset.act;
+  try{
+    if(act==='view'){
+      var s=await sb.storage.from('kyc-docs').createSignedUrl(b.dataset.path,300);
+      if(s.error)throw s.error;
+      window.open(s.data.signedUrl,'_blank','noopener');
+      return;
+    }
+    var reason=null;
+    if(act==='reject'){
+      reason=prompt('Reason for rejecting (the user will see this):');
+      if(!reason||reason.trim().length<3)return;
+    }
+    b.disabled=true;
+    var r=await sb.rpc('admin_review_kyc',{p_user:b.dataset.u,p_decision:act==='approve'?'approved':'rejected',p_reason:reason});
+    if(r.error)throw r.error;
+    loadKycAdmin();
+  }catch(x){alert(x.message)}
+});
+
+g('hb-trades').addEventListener('click',async function(e){
+  var b=e.target.closest('button[data-explain]');if(!b)return;
+  var box=g('hb-explain');
+  box.innerHTML='<p class="upd">Preparing explanation...</p>';
+  try{
+    needSb();
+    var r=await sb.rpc('explain_trade',{p_id:b.dataset.explain});
+    if(r.error)throw r.error;
+    box.innerHTML='<div class="card"><p style="margin-top:0">'+esc(r.data)+'</p><p class="upd">This describes what happened to this trade. It does not predict future prices. Trading carries a high risk of losing your stake, so only trade money you can afford to lose.</p></div>';
+  }catch(x){box.innerHTML='<p class="upd" style="color:#f87171">'+esc(x.message)+'</p>'}
+});
+
+/* ===== Practice / Live account ===== */
+function setAcct(a){
+  acct=a;
+  g('acct-practice').className=a==='demo'?'on':'';
+  g('acct-live').className=a==='real'?'on':'';
+  g('d-acct-badge').textContent=a==='real'?'LIVE':'PRACTICE';
+  g('d-acct-badge').className=a==='real'?'dbadge live':'dbadge';
+  g('d-reset').hidden=a==='real';
+  trades=[];dview();dlist();
+  loadMyTrades();
+}
+g('acct-practice').onclick=function(){setAcct('demo')};
+g('acct-live').onclick=function(){
+  if(!userId){location.hash='#login';return}
+  setAcct('real');
+};
+
+/* ===== Light / dark theme ===== */
+function applyTheme(){
+  var light=false;try{light=localStorage.getItem('to-theme')==='light'}catch(e){}
+  document.body.classList.toggle('light',light);
+}
+g('d-theme').onclick=function(){
+  var nowLight=!document.body.classList.contains('light');
+  try{localStorage.setItem('to-theme',nowLight?'light':'dark')}catch(e){}
+  applyTheme();
+};
+applyTheme();
+
+/* ===== Withdrawals (request form) ===== */
+async function loadWithdraw(){
+  if(!sb){g('wd-status').textContent='Withdrawals are not available yet.';g('wd-card').hidden=true;g('wd-guest').hidden=true;return}
+  var s=(await sb.auth.getSession()).data.session;
+  var c=await sb.from('app_config').select('value').eq('key','withdrawals_enabled').maybeSingle();
+  var open=!!(c.data&&c.data.value);
+  g('wd-status').textContent=open?'Request a withdrawal below.':'Withdrawals are not open yet.';
+  g('wd-guest').hidden=!!s;
+  g('wd-card').hidden=!s;
+}
+g('wdf').addEventListener('submit',async function(e){e.preventDefault();
+  var amt=parseFloat(g('wd-amt').value),dest=g('wd-dest').value.trim(),method=g('wd-method').value;
+  if(!(amt>=10))return say('wdnote','Minimum withdrawal is $10.');
+  if(dest.length<4)return say('wdnote','Enter where the money should go.');
+  var b=this.querySelector('button');b.disabled=true;
+  try{
+    needSb();
+    var r=await sb.rpc('request_withdrawal',{p_method:method,p_amount:amt,p_destination:dest});
+    if(r.error)throw r.error;
+    say('wdnote','Withdrawal request received.',true);
+  }catch(x){say('wdnote',x.message)}
+  finally{b.disabled=false}
+});
+
+/* ===== Deposit ===== */
+var dpMethod=null,dpInfo={
+  mpesa:{t:'M-Pesa',d:'You will receive an M-Pesa prompt on your phone to confirm the payment.'},
+  usdt_trc20:{t:'USDT (TRC20)',d:'Send USDT on the Tron (TRC20) network only. Other networks will lose your funds.'},
+  card:{t:'Card',d:'You will be taken to our payment partner to pay by Visa or Mastercard.'}
+};
+async function loadDeposit(){
+  if(!sb){g('dp-status').textContent='Deposits are not available yet.';g('dp-pick').hidden=true;g('dp-guest').hidden=true;return}
+  var s=(await sb.auth.getSession()).data.session;
+  var c=await sb.from('app_config').select('value').eq('key','deposits_enabled').maybeSingle();
+  var open=!!(c.data&&c.data.value);
+  g('dp-status').textContent=open?'Choose a payment method.':'Real-money deposits are not open yet.';
+  g('dp-guest').hidden=!!s||false;
+  g('dp-pick').hidden=!s;
+  if(!s)g('dp-guest').hidden=false;
+  g('dp-form').hidden=true;dpMethod=null;
+}
+g('dp-pick').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-m]');if(!b)return;
+  dpMethod=b.dataset.m;
+  g('dp-title').textContent='Deposit with '+dpInfo[dpMethod].t;
+  g('dp-desc').textContent=dpInfo[dpMethod].d;
+  g('dpnote').className='note';
+  g('dp-pick').hidden=true;g('dp-form').hidden=false;
+});
+g('dp-back').onclick=function(){g('dp-form').hidden=true;g('dp-pick').hidden=false;dpMethod=null};
+g('dpf').addEventListener('submit',async function(e){e.preventDefault();
+  var amt=parseFloat(g('dp-amt').value);
+  if(!(amt>=10))return say('dpnote','Minimum deposit is $10.');
+  if(!dpMethod)return say('dpnote','Choose a payment method first.');
+  var b=this.querySelector('button');b.disabled=true;
+  try{
+    needSb();
+    var r=await sb.rpc('create_deposit_intent',{p_method:dpMethod,p_amount:amt});
+    if(r.error)throw r.error;
+    say('dpnote','Deposit request recorded. Payment instructions will appear here once the provider is connected.',true);
+  }catch(x){say('dpnote',x.message)}
+  finally{b.disabled=false}
+});
+
+/* ===== Account ===== */
+async function loadAccount(){
+  if(!sb){g('ac-guest').hidden=false;g('ac-main').hidden=true;return}
+  var s=(await sb.auth.getSession()).data.session;
+  g('ac-guest').hidden=!!s;g('ac-main').hidden=!s;
+  if(!s)return;
+  var r=await sb.from('profiles').select('full_name,phone,email').eq('id',s.user.id).maybeSingle();
+  var p=r.data||{};
+  g('pn').value=p.full_name||'';g('pp').value=p.phone||'';g('pe').value=p.email||s.user.email||'';
+  loadLimitsView(s.user.id);
+  loadTwoFA();
+  loadKyc(s.user.id);
+}
+async function loadLimitsView(uid){
+  var r=await sb.from('user_limits').select('*').eq('user_id',uid).maybeSingle();
+  var l=r.data;
+  if(!l){g('rl-now').textContent='No limits set.';g('rl-stake').value='';g('rl-loss').value='';return}
+  var now=Date.now(),parts=[];
+  parts.push('Daily stake limit: '+(l.daily_stake_limit==null?'none':money(+l.daily_stake_limit)));
+  parts.push('Daily loss limit: '+(l.daily_loss_limit==null?'none':money(+l.daily_loss_limit)));
+  if(l.pending_effective_at&&new Date(l.pending_effective_at).getTime()>now){
+    parts.push('Pending change from '+fmtDate(l.pending_effective_at)+' (stake '+(l.pending_stake_limit==null?'none':money(+l.pending_stake_limit))+', loss '+(l.pending_loss_limit==null?'none':money(+l.pending_loss_limit))+')');
+  }
+  if(l.self_excluded_until&&new Date(l.self_excluded_until).getTime()>now){
+    parts.push('Self-excluded until '+fmtDate(l.self_excluded_until)+'. Demo trading is blocked.');
+  }
+  g('rl-now').innerHTML=parts.map(esc).join('<br>');
+  g('rl-stake').value=l.daily_stake_limit==null?'':l.daily_stake_limit;
+  g('rl-loss').value=l.daily_loss_limit==null?'':l.daily_loss_limit;
+}
+g('rlf').addEventListener('submit',async function(e){e.preventDefault();
+  var st=g('rl-stake').value.trim(),ls=g('rl-loss').value.trim(),ex=parseInt(g('rl-excl').value||'0',10);
+  var stake=st===''?null:parseFloat(st),loss=ls===''?null:parseFloat(ls);
+  if(stake!==null&&!(stake>=1))return say('rlnote','Daily stake limit must be at least $1, or blank for none.');
+  if(loss!==null&&!(loss>=1))return say('rlnote','Daily loss limit must be at least $1, or blank for none.');
+  if(!(ex>=0&&ex<=365))return say('rlnote','Self-exclusion must be between 0 and 365 days.');
+  try{
+    needSb();
+    var r=await sb.rpc('set_responsible_limits',{p_daily_stake:stake,p_daily_loss:loss,p_exclude_days:ex});
+    if(r.error)throw r.error;
+    g('rl-excl').value='0';
+    say('rlnote','Limits saved. Raising a limit takes effect after 24 hours.',true);
+    var s=(await sb.auth.getSession()).data.session;
+    if(s)loadLimitsView(s.user.id);
+  }catch(x){say('rlnote',x.message)}
+});
+g('pf').addEventListener('submit',async function(e){e.preventDefault();
+  var n=g('pn').value.trim(),ph=g('pp').value.replace(/[\s-]/g,'');
+  if(n.length<2)return say('pnote','Enter your full name.');
+  if(ph&&!/^(\+?254|0)[17]\d{8}$/.test(ph))return say('pnote','Enter a valid Kenyan phone number, e.g. 0712345678.');
+  try{
+    needSb();
+    var s=(await sb.auth.getSession()).data.session;if(!s)throw new Error('Sign in first.');
+    var r=await sb.from('profiles').update({full_name:n,phone:ph||null}).eq('id',s.user.id);if(r.error)throw r.error;
+    say('pnote','Profile saved.',true);
+  }catch(x){say('pnote',x.message)}
+});
+g('cpf').addEventListener('submit',async function(e){e.preventDefault();
+  var a=g('cp1').value,b=g('cp2').value;
+  if(a.length<8)return say('cpnote','Password must be at least 8 characters.');
+  if(a!==b)return say('cpnote','Passwords do not match.');
+  try{
+    needSb();
+    var r=await sb.auth.updateUser({password:a});if(r.error)throw r.error;
+    g('cpf').reset();say('cpnote','Password updated.',true);
+  }catch(x){say('cpnote',x.message)}
+});
+g('ac-out').onclick=async function(){if(sb)await sb.auth.signOut();location.hash='#home'};
+
+/* ===== Install as app (PWA) ===== */
+var dip=null,standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function inote(m){g('installnote').textContent=m}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dip=e;inote('Ready to install. Tap the button.')});
+window.addEventListener('appinstalled',function(){dip=null;inote('Installed. Open TagOption from your home screen or app list.')});
+g('installbtn').onclick=function(){
+  if(standalone)return inote('You are already using the installed app.');
+  if(dip){dip.prompt();dip.userChoice.then(function(){dip=null});return}
+  inote(/iphone|ipad|ipod/i.test(navigator.userAgent)?'On iPhone: tap Share, then Add to Home Screen.':'Use your browser menu and choose Install app (or Add to Home screen). This needs the page to be served over https.');
+};
+inote(standalone?'You are already using the installed app.':'Tap Install app. If nothing pops up, use the steps below.');
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){})}
+
+/* ===== Demo trading ===== */
+var AS={V10:{n:'Volatility 10 Index',p:1000,s:.35,d:2},V25:{n:'Volatility 25 Index',p:2500,s:1.1,d:2},BTC:{n:'BTC/USD (simulated)',p:43256,s:22,d:2},EUR:{n:'EUR/USD (simulated)',p:1.0892,s:.0003,d:5}};
+var ser={},cur='V10',dur=30,bal=10000,trades=[],N=80,tab='all',chartType='area',maOn=false,zoomN=80,stakeMode='stake',acct='demo';
+Object.keys(AS).forEach(function(k){var a=AS[k],p=a.p,r=[];for(var i=0;i<N;i++){p+=(Math.random()-.5)*2*a.s;r.push(p)}ser[k]=r;
+ var o=document.createElement('option');o.value=k;o.textContent=a.n;g('d-asset').appendChild(o)});
+function money(x){return '$'+x.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function px(k,v){return v.toFixed(AS[k].d)}
+function dview(){
+  var all=ser[cur],r=all.slice(-zoomN),L=r.length,mn=Math.min.apply(0,r),mx=Math.max.apply(0,r),pad=(mx-mn)*.1||1;mn-=pad;mx+=pad;
+  function y(v){return 280-(v-mn)/(mx-mn)*280}
+  var d=r.map(function(v,i){return(i?'L':'M')+(i*600/(L-1)).toFixed(1)+' '+y(v).toFixed(1)}).join(' ');
+  g('d-ln').setAttribute('d',d);g('d-area').setAttribute('d',d+' L600 280 L0 280Z');
+  g('d-area').setAttribute('fill',chartType==='area'?'url(#dg)':'none');
+  var ma='';
+  if(maOn){
+    var avg=all.map(function(v,i){var a=Math.max(0,i-9),s2=0;for(var k=a;k<=i;k++)s2+=all[k];return s2/(i-a+1)}).slice(-zoomN);
+    ma=avg.map(function(v,j){return(j?'L':'M')+(j*600/(L-1)).toFixed(1)+' '+y(v).toFixed(1)}).join(' ');
+  }
+  g('d-ma').setAttribute('d',ma);
+  g('d-digits').innerHTML=all.slice(-10).map(function(v){return '<span>'+px(cur,v).slice(-1)+'</span>'}).join('');
+  var last=r[L-1],c=(last-r[0])/r[0]*100;g('d-price').textContent=px(cur,last);
+  g('d-chg').textContent=(c>=0?'+':'')+c.toFixed(2)+'%';g('d-chg').className=c>=0?'up':'dn';
+  var o=trades.filter(function(t){return !t.done&&t.k===cur}).pop(),en=g('d-entry');
+  if(o){en.setAttribute('y1',y(o.e));en.setAttribute('y2',y(o.e));en.setAttribute('visibility','visible')}else en.setAttribute('visibility','hidden');
+  g('d-bal').textContent=money(bal);
+  g('d-feed').textContent=!sb?'Simulated prices':(feedOk?'Live server prices':'Price feed offline');
+  g('d-feed').style.color=(!sb||feedOk)?'var(--mute)':'#f87171';
+}
+async function loadTxTab(){
+  var box=g('d-list');
+  if(!sb||!userId){box.innerHTML='<p class="tt-empty">Sign in to see your transactions.</p>';return}
+  box.innerHTML='<p class="tt-empty">Loading...</p>';
+  var r=await sb.from('deposits').select('amount_usd,method,status,created_at').order('created_at',{ascending:false}).limit(50);
+  if(r.error){box.innerHTML='<p class="tt-empty">Could not load transactions.</p>';return}
+  if(!r.data.length){box.innerHTML='<p class="tt-empty">No deposits yet. Deposits open once payments are connected.</p>';return}
+  var lab={mpesa:'M-Pesa',usdt_trc20:'USDT (TRC20)',card:'Card'};
+  box.innerHTML=r.data.map(function(d){
+    return '<div class="tr"><span>'+esc(fmtDate(d.created_at))+'</span><span>'+esc(lab[d.method]||d.method)+'</span><span>'+money(+d.amount_usd)+'</span><span>'+esc(d.status)+'</span></div>';
+  }).join('');
+}
+function dlist(){
+  if(tab==='tx')return;
+  if(!trades.length)return;
+  var now=Date.now(),h='<div class="tr h"><span>Asset</span><span>Entry</span><span>Stake</span><span>Side</span><span>Result</span></div>';
+  trades.slice().reverse().filter(function(t){return tab==='all'||(tab==='open'?!t.done:t.done)}).slice(0,12).forEach(function(t){
+    var res=t.done?'<span class="'+(t.pnl>0?'w':t.pnl<0?'l':'')+'">'+(t.pnl>=0?'+':'')+money(t.pnl)+'</span>':Math.max(0,Math.ceil((t.x-now)/1000))+'s';
+    h+='<div class="tr"><span>'+AS[t.k].n.split(' (')[0]+'</span><span>'+px(t.k,t.e)+'</span><span>'+money(t.st)+'</span><span>'+(t.up?'Higher ▲':'Lower ▼')+'</span><span>'+res+'</span></div>'});
+  g('d-list').innerHTML=h;
+}
+function tick(){
+  if(!sb)Object.keys(AS).forEach(function(k){var r=ser[k];r.push(r[N-1]+(Math.random()-.5)*2*AS[k].s);r.shift()});
+  var now=Date.now();
+  trades.forEach(function(t){if(!t.done&&now>=t.x){var p=ser[t.k][N-1];t.done=true;
+    if(t.id){settleRemote(t);return}
+    if(p===t.e){t.pnl=0;bal+=t.st}else if((p>t.e)===t.up){t.pnl=t.st*.85;bal+=t.st*1.85}else t.pnl=-t.st}});
+  if(!g('v-demo').hidden){dview();dlist()}
+}
+async function open(up){
+  var st=effStake(),m=g('d-msg');m.style.display='none';
+  function err(t){m.textContent=t;m.style.display='block'}
+  if(!userId){m.innerHTML='<a href="#login">Sign in</a> or <a href="#register">create a free account</a> to place a trade.';m.style.display='block';return}
+  if(!(st>=1))return err('Minimum stake is $1.');
+  if(st>bal)return err(acct==='real'?'Not enough balance. Deposit funds to trade.':'Not enough practice balance.');
+  var dir=CONTRACT[contract].dirs[up?0:1];
+  var params={p_asset:cur,p_direction:dir,p_stake:st,p_contract:contract,p_account:acct};
+  if(contract==='rise_fall'){params.p_duration=dur}
+  else{
+    params.p_ticks=+g('d-ticks').value;
+    if(contract!=='even_odd')params.p_prediction=+g('d-digit').value;
+  }
+  var r=await sb.rpc('place_trade',params);
+  if(r.error)return err(r.error.message);
+  bal=+r.data.balance;
+  trades.push({id:r.data.id,k:cur,e:+r.data.entry,st:st,up:up,x:new Date(r.data.expires_at).getTime(),done:false,pnl:0});dview();dlist();
+}
+async function settleRemote(t){
+  var r=await sb.rpc('settle_trade',{p_id:t.id});
+  if(r.error){
+    if(/Waiting/.test(r.error.message)){setTimeout(function(){settleRemote(t)},2000);return}
+    if(/already settled/.test(r.error.message)){loadMyTrades();return}
+    t.pnl=0;g('d-msg').textContent=r.error.message;g('d-msg').style.display='block';return}
+  t.pnl=+r.data.pnl;bal=+r.data.balance;dview();dlist();
+  var label=r.data.status==='won'?'Won':r.data.status==='lost'?'Lost':'Draw';
+  addNote({pnl:t.pnl,text:label+' · '+AS[t.k].n.split(' (')[0]+' · '+(t.pnl>=0?'+':'')+money(t.pnl)+' · '+(t.up?'Higher':'Lower')});
+}
+var notes=[],unread=0;
+function addNote(n){notes.unshift(n);if(notes.length>30)notes.length=30;unread++;renderNotes()}
+function renderNotes(){
+  var b=g('d-badge');b.textContent=unread;b.style.display=unread?'block':'none';
+  g('d-notes').innerHTML=notes.length?notes.map(function(n){return '<div class="'+(n.pnl>0?'up':n.pnl<0?'dn':'')+'">'+esc(n.text)+'</div>'}).join(''):'<div style="color:var(--mute)">No notifications yet.</div>';
+}
+g('d-bell').onclick=function(){var box=g('d-notes');box.hidden=!box.hidden;if(!box.hidden){unread=0;renderNotes()}};
+async function loadMyTrades(){
+  if(!sb||!userId)return;
+  var a=await sb.from(acct==='real'?'real_accounts':'demo_accounts').select('balance').eq('user_id',userId).maybeSingle();
+  var t=await sb.from('trades').select('id,asset,direction,stake,entry_price,payout,pnl,status,expires_at').eq('account',acct).order('opened_at',{ascending:false}).limit(12);
+  bal=a.data?+a.data.balance:(acct==='real'?0:10000);
+  if(t.data)trades=t.data.slice().reverse().map(function(r){
+    return{id:r.id,k:r.asset,e:+r.entry_price,st:+r.stake,up:r.direction==='higher',x:new Date(r.expires_at).getTime(),done:r.status!=='open',pnl:+(r.pnl||0)}});
+  dview();dlist();
+}
+g('d-up').onclick=function(){open(true)};g('d-dn').onclick=function(){open(false)};
+var CONTRACT={rise_fall:{dirs:['higher','lower'],labels:['Higher ▲','Lower ▼']},even_odd:{dirs:['even','odd'],labels:['Even','Odd']},match_differ:{dirs:['match','differ'],labels:['Match','Differ']},over_under:{dirs:['over','under'],labels:['Over','Under']}};
+var contract='rise_fall';
+function setContract(c){
+  contract=c;
+  [].forEach.call(g('d-contracts').children,function(x){x.className=x.dataset.c===c?'on':''});
+  g('d-up').textContent=CONTRACT[c].labels[0];g('d-dn').textContent=CONTRACT[c].labels[1];
+  var rf=c==='rise_fall';
+  g('d-durs').hidden=!rf;g('d-durs').previousElementSibling.hidden=!rf;
+  g('d-ticksrow').hidden=rf;
+  g('d-digitrow').hidden=(c==='rise_fall'||c==='even_odd');
+  g('d-digit-lbl').textContent=c==='over_under'?'Barrier digit':'Prediction digit';
+  g('d-ret').parentElement.hidden=false;
+}
+g('d-contracts').onclick=function(e){var b=e.target.closest('button[data-c]');if(b)setContract(b.dataset.c)};
+setContract('rise_fall');
+g('d-asset').onchange=function(){cur=this.value;loadServerSeries();dview()};
+function effStake(){var v=parseFloat(g('d-stake').value)||0;return stakeMode==='payout'?Math.floor(v/1.85*100)/100:v}
+g('d-stake').oninput=function(){var v=parseFloat(this.value)||0;g('d-ret').textContent=money(stakeMode==='payout'?v:v*1.85)};
+document.querySelector('.tt-modes').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-mode]');if(!b)return;
+  stakeMode=b.dataset.mode;
+  [].forEach.call(this.children,function(x){x.className=x===b?'on':''});
+  g('d-stake-lbl').textContent=stakeMode==='payout'?'Return if you win (USD)':'Stake (USD)';
+  g('d-stake').dispatchEvent(new Event('input'));
+});
+g('d-durs').onclick=function(e){var s=e.target.dataset.s;if(!s)return;dur=+s;[].forEach.call(this.children,function(b){b.className=b===e.target?'on':''})};
+g('d-reset').onclick=async function(){
+  var m=g('d-msg');m.style.display='none';
+  if(trades.some(function(t){return !t.done})){m.textContent='Wait for your open trades to finish before resetting.';m.style.display='block';return}
+  if(userId){
+    var r=await sb.rpc('reset_demo_balance');
+    if(r.error){m.textContent=r.error.message;m.style.display='block';return}
+    bal=+r.data;
+  }else bal=10000;
+  trades=[];g('d-list').innerHTML='<p style="color:var(--mute);font-size:.9rem">No trades yet. Pick a direction to start.</p>';dview()};
+g('d-minus').onclick=function(){g('d-stake').value=Math.max(1,(parseFloat(g('d-stake').value)||1)-1);g('d-stake').dispatchEvent(new Event('input'))};
+g('d-plus').onclick=function(){g('d-stake').value=(parseFloat(g('d-stake').value)||0)+1;g('d-stake').dispatchEvent(new Event('input'))};
+g('d-stake').oninput.call(g('d-stake'));
+g('d-tabs').onclick=function(e){
+  var b=e.target.closest('button[data-tab]');if(!b)return;
+  tab=b.dataset.tab;
+  [].forEach.call(this.children,function(x){x.className=x===b?'on':''});
+  if(tab==='tx')loadTxTab();else dlist();
+};
+g('d-tools').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var sel=b.dataset.ct?'[data-ct]':b.dataset.z?'[data-z]':null;
+  if(sel)[].forEach.call(this.querySelectorAll(sel),function(x){x.className=x===b?'on':''});
+  if(b.dataset.ct)chartType=b.dataset.ct;
+  if(b.dataset.z)zoomN=+b.dataset.z;
+  if(b.id==='d-ma-btn'){maOn=!maOn;b.className=maOn?'on':''}
+  dview();
+});
+g('d-presets').onclick=function(e){
+  var b=e.target.closest('button[data-v]');if(!b)return;
+  g('d-stake').value=b.dataset.v;
+  g('d-stake').dispatchEvent(new Event('input'));
+  [].forEach.call(this.children,function(x){x.className=x===b?'on':''});
+};
+/* Server-backed chart: the last N ticks for the selected asset */
+var feedOk=false;
+async function loadServerSeries(){
+  if(!sb)return;
+  var r=await sb.from('price_ticks').select('price,ts').eq('asset',cur).order('ts',{ascending:false}).limit(N);
+  if(r.error||!r.data||!r.data.length){feedOk=false;dview();return}
+  var rows=r.data.slice().reverse().map(function(x){return +x.price});
+  feedOk=Date.now()-new Date(r.data[0].ts).getTime()<15000;
+  while(rows.length<N)rows.unshift(rows[0]);
+  ser[cur]=rows;
+  dview();
+}
+setInterval(function(){if(sb&&!g('v-demo').hidden)loadServerSeries()},1000);
+setInterval(tick,1000);dview();
+
+/* Home ticker + chart (sample data only; wire to a real market data feed) */
+var items=[["B","BTC",43256,"+2.34%",1],["E","ETH",2284,"+1.87%",1],["A","AAPL",178.32,"-0.45%",0],["X","XAU",2024,"+0.89%",1],["T","TSLA",248.90,"+3.21%",1],["E","EUR",1.0892,"+0.12%",1],["S","SOL",98.42,"+5.67%",1],["G","GBP",1.2654,"-0.08%",0]];
+var h="";for(var r=0;r<2;r++)items.forEach(function(i){h+='<div class="tick"><i>'+i[0]+'</i><b>'+i[1]+'</b>$'+i[2].toLocaleString()+' <span class="'+(i[4]?"up":"dn")+'">'+i[3]+'</span></div>'});
+document.getElementById("track").innerHTML=h;
+var pts=[],v=90,base=43256.78;for(var k=0;k<60;k++){v+=(Math.random()-.5)*10;v=Math.max(30,Math.min(150,v));pts.push(v)}
+function draw(){var d=pts.map(function(y,i){return(i?"L":"M")+(i*600/59)+" "+(180-y)}).join(" ");document.getElementById("ln").setAttribute("d",d);document.getElementById("area").setAttribute("d",d+" L600 180 L0 180Z")}
+draw();
+setInterval(function(){v+=(Math.random()-.5)*10;v=Math.max(30,Math.min(150,v));pts.shift();pts.push(v);draw();
+var p=base+(v-90)*3,c=((p-base)/base*100);document.getElementById("price").textContent="$"+p.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+var g=document.getElementById("chg");g.textContent=(c>=0?"+":"")+c.toFixed(2)+"%";g.className=c>=0?"up":"dn"},1500);
+</script>
+</body>
+</html>
